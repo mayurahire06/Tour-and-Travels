@@ -1,124 +1,151 @@
-import React, { useState } from 'react';
-import axios from "axios";
-import { FaUserPlus, FaEnvelope, FaLock } from 'react-icons/fa';
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
-const RegisterTab = () => {
+export default function RegisterTab() {
   const [form, setForm] = useState({
-    firstName: "",
-    lastName: "",
+    firstname: "",
+    lastname: "",
     phone: "",
     email: "",
-    password: ""
+    password: "",
+    question: "",
+    ans: "",
   });
 
-  const [message, setMessage] = useState(null);
-  const navigate = useNavigate();
-
-  // handle input change
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // handle submit
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    try {
-      const response = await axios.post("http://localhost:9090/api/users/register", form);
-      setMessage({ type: "success", text: response.data });
-      
-      navigate("/api/users/login");
-    } catch (error) {
-      setMessage({ type: "error", text: "Registration failed!" });
-      console.error(error);
-    }
+    console.log("Register data:", form);
   };
 
   return (
-    <>
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
-    <br />
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* First Name */}
-        <input
-          type="text"
-          name="firstName"
-          placeholder="First Name"
-          value={form.firstName}
-          onChange={handleChange}
-          required
-          className="w-full border p-2 rounded"
-        />
-        {/* Last Name */}
-        <input
-          type="text"
-          name="lastName"
-          placeholder="Last Name"
-          value={form.lastName}
-          onChange={handleChange}
-          required
-          className="w-full border p-2 rounded"
-        />
+      {/* Name */}
+      <div className="grid grid-cols-2 gap-4">
+        <div>
+          <label className="block text-sm font-medium text-gray-700">
+            First Name
+          </label>
+          <input
+            type="text"
+            name="firstname"
+            value={form.firstname}
+            onChange={handleChange}
+            required
+            className="w-full rounded-lg border border-gray-300 p-2 focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700">
+            Last Name
+          </label>
+          <input
+            type="text"
+            name="lastname"
+            value={form.lastname}
+            onChange={handleChange}
+            required
+            className="w-full rounded-lg border border-gray-300 p-2 focus:ring-2 focus:ring-blue-500"
+          />
+        </div>
       </div>
 
       {/* Phone */}
-      <input
-        type="tel"
-        name="phone"
-        placeholder="Phone"
-        value={form.phone}
-        onChange={handleChange}
-        required
-        className="w-full border p-2 rounded"
-      />
+      <div>
+        <label className="block text-sm font-medium text-gray-700">Phone</label>
+        <input
+          type="tel"
+          name="phone"
+          value={form.phone}
+          onChange={handleChange}
+          required
+          pattern="^\d{10}$"
+          className="w-full rounded-lg border border-gray-300 p-2 focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
 
       {/* Email */}
-      <input
-        type="email"
-        name="email"
-        placeholder="Email"
-        value={form.email}
-        onChange={handleChange}
-        required
-        className="w-full border p-2 rounded"
-      />
+      <div>
+        <label className="block text-sm font-medium text-gray-700">
+          Email Address
+        </label>
+        <input
+          type="email"
+          name="email"
+          value={form.email}
+          onChange={handleChange}
+          required
+          className="w-full rounded-lg border border-gray-300 p-2 focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
 
       {/* Password */}
-      <input
-        type="password"
-        name="password"
-        placeholder="Password"
-        value={form.password}
-        onChange={handleChange}
-        required
-        className="w-full border p-2 rounded"
-      />
+      <div>
+        <label className="block text-sm font-medium text-gray-700">
+          Password
+        </label>
+        <input
+          type="password"
+          name="password"
+          value={form.password}
+          onChange={handleChange}
+          required
+          className="w-full rounded-lg border border-gray-300 p-2 focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
 
-      {/* Messages */}
-      {message && (
-        <p className={message.type === "success" ? "text-green-500" : "text-red-500"}>
-          {message.text}
-        </p>
-      )}
+      {/* Security Question */}
+      {/* <div>
+        <label className="block text-sm font-medium text-gray-700">
+          Security Question
+        </label>
+        <select
+          name="question"
+          value={form.question}
+          onChange={handleChange}
+          required
+          className="w-full rounded-lg border border-gray-300 p-2 focus:ring-2 focus:ring-blue-500"
+        >
+          <option value="" disabled>
+            Select your security question
+          </option>
+          <option>What city were you born in?</option>
+          <option>What's your favorite book?</option>
+          <option>What was your first pet's name?</option>
+          <option>What's your favorite travel destination in India?</option>
+          <option>What was your first travel experience?</option>
+        </select>
+      </div> */}
+
+      {/* Answer */}
+      {/* <div>
+        <label className="block text-sm font-medium text-gray-700">Answer</label>
+        <input
+          type="text"
+          name="ans"
+          value={form.ans}
+          onChange={handleChange}
+          required
+          className="w-full rounded-lg border border-gray-300 p-2 focus:ring-2 focus:ring-blue-500"
+        />
+      </div> */}
 
       {/* Buttons */}
-      <div className="flex justify-center gap-2 pt-4">
-        <button type="reset" className="border border-blue-700 px-6 py-2 rounded text-blue-700">
-          Reset
-        </button>
-        <button type="submit" className="bg-blue-800 px-6 py-2 rounded text-white">
-          <FaUserPlus className="inline-block mr-2" />
+      <div className="flex justify-center gap-4">
+        <input
+          type="reset"
+          value="Reset"
+          className="rounded-lg border border-blue-600 px-4 py-2 text-blue-600 hover:bg-blue-50"
+        />
+        <button
+          type="submit"
+          className="rounded-lg bg-green-600 px-4 py-2 text-white hover:bg-green-700"
+        >
           Create Account
         </button>
       </div>
     </form>
-    </>
   );
-};
-
-export default RegisterTab;
+}
