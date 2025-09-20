@@ -30,8 +30,7 @@ function App() {
         {/* Public routes */}
         <Route index element={<HomePage />} />
         {/* <Route index element={<UserLayout />} /> */}
-        <Route path="/tours/:tourId" element={<TourDetailsPage />} />
-        <Route path="/register" element={<RegisterTab />} />
+        {/* <Route path="/register" element={<RegisterTab />} /> */}
         {/* <Route path="/login" element={<LoginTab />} /> */}
         <Route path="/auth" element={<AuthPage />} />
 
@@ -39,6 +38,7 @@ function App() {
         <Route element={<PrivateRoute />}>
           <Route path="/my-tours" element={<MyToursPage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/tours/:tourId" element={<TourDetailsPage />} />
         </Route>
 
         <Route path="/" element={<HomePage />} />
