@@ -13,9 +13,10 @@ import TourDetailsPage from "./pages/user/TourDetailsPage";
 import MyToursPage from "./pages/user/MyToursPage";
 // import AuthCard from "./pages/user/AuthCard";
 import RegisterTab from "./components/user/RegisterTab";
-import LoginTab from "./components/user/LoginTab";
+// import LoginTab from "./components/user/LoginTab";
 import PrivateRoute from "./components/user/PrivateRoute";
 import ProfilePage from "./pages/user/ProfilePage";
+import AuthPage from "./pages/user/AuthPage";
 
 // import TourDetailsPage from "./pages/user/TourDetailsPage";
 
@@ -31,7 +32,8 @@ function App() {
         {/* <Route index element={<UserLayout />} /> */}
         <Route path="/tours/:tourId" element={<TourDetailsPage />} />
         <Route path="/register" element={<RegisterTab />} />
-        <Route path="/login" element={<LoginTab />} />
+        {/* <Route path="/login" element={<LoginTab />} /> */}
+        <Route path="/auth" element={<AuthPage />} />
 
         {/* Protected routes */}
         <Route element={<PrivateRoute />}>
