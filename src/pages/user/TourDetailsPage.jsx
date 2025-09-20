@@ -1,11 +1,12 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { FaMapMarkerAlt, FaInfoCircle } from "react-icons/fa";
 import { useTours } from "@/context/ToursContext";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 
 export default function TourDetailsPage() {
   const { tours, loading } = useTours();
   const { tourId } = useParams();
+  const navigate = useNavigate();
 
   // Find the tour
   const tour = tours.find((t) => t.id.toString() === tourId);
@@ -71,6 +72,38 @@ export default function TourDetailsPage() {
   if (loading) return <p>Loading tour details...</p>;
   // Not found state
   if (!tour) return <p>Tour not found.</p>;
+
+  // Function to handle booking
+  const handleBooking = async () => {
+    try {
+      // Example payload, adjust as needed for your backend
+      const payload = {
+        tourId: tour.id,
+        travelers: travelerDetails,
+        transportation: selectedTransport,
+        totalPrice,
+      };
+
+      // Send POST request to backend
+      const response = await fetch("http://localhost:9090/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (response.ok) {
+        // Optionally get booking ID from response
+        const data = await response.json();
+        // Redirect to payment page, pass booking ID if needed
+        navigate(`/payment/${data.bookingId}`);
+      } else {
+        // Handle error (show message, etc.)
+        alert("Booking failed. Please try again.");
+      }
+    } catch (error) {
+      alert("An error occurred. Please try again.", error);
+    }
+  };
 
   return (
     <div className="bg-gray-50 py-8 font-sans">
@@ -363,10 +396,7 @@ export default function TourDetailsPage() {
                 Cancel
               </button>
               <button
-                onClick={() => {
-                  setIsTravelerModalOpen(false);
-                  // You can handle booking logic here using travelerDetails
-                }}
+                onClick={handleBooking}
                 className="px-4 py-2 bg-orange-600 text-white rounded-md hover:bg-orange-700 transition-colors"
               >
                 Confirm & Book
