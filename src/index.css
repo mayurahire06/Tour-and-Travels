@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+
+.login-container {
+  background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+              url("/placeholder.jpg") center/cover no-repeat fixed;
+  min-height: 100vh;
+  font-family: 'Roboto', sans-serif;
+}
+
+.btn-login {
+  padding: 12px;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+.btn-login:hover {
+  transform: translateY(-2px);
+}
+
+
+/* Hero Section of user */
+
+/* .hero-section {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1920")
+      center/cover;
+  color: white;
+}
+
+.hero-container {
+  z-index: 1;
+  border-radius: 10px;
+  padding: 20px;
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+}
+
+.search-form {
+  max-width: 600px;
+  margin: 0 auto;
+  color: black;
+} */
