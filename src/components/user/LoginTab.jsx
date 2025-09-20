@@ -1,15 +1,38 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 export default function LoginTab() {
   const [form, setForm] = useState({ email: "", password: "" });
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Login data:", form);
+
+    try {
+      // Call your backend login API
+      const response = await axios.post("http://localhost:9090/api/users/login", form);
+
+      // console.log("Login successful resonse:", response);
+      // console.log("Login successful response.data:", response.data);
+
+      if (response.status === 200) {
+        // Save token/user data if needed
+        localStorage.setItem("token", response.data.status);
+
+        // localStorage.clear();
+
+        // Redirect to dashboard or home page
+        navigate("/dashboard"); 
+      }
+    } catch (err) {
+      setError("Invalid email or password ", err);
+    }
   };
 
   return (
@@ -43,6 +66,9 @@ export default function LoginTab() {
           className="w-full rounded-lg border border-gray-300 p-2 focus:ring-2 focus:ring-blue-500"
         />
       </div>
+
+      {/* Error Message */}
+      {error && <p className="text-sm text-red-600">{error}</p>}
 
       {/* Submit */}
       <button

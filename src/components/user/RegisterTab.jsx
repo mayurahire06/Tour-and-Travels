@@ -1,23 +1,48 @@
 import { useState } from "react";
+import axios from "axios";
 
 export default function RegisterTab() {
   const [form, setForm] = useState({
-    firstname: "",
-    lastname: "",
+    firstName: "",
+    lastName: "",
     phone: "",
     email: "",
     password: "",
-    question: "",
-    ans: "",
   });
+
+  const [message, setMessage] = useState("");
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Register data:", form);
+
+    try {
+      const response = await axios.post(
+        "http://localhost:9090/api/users/register",
+        form,
+        {
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+
+      setMessage("✅ User registered successfully!");
+      console.log("Registered user:", response.data);
+
+      // Reset form
+      setForm({
+        firstName: "",
+        lastName: "",
+        phone: "",
+        email: "",
+        password: "",
+      });
+    } catch (error) {
+      console.error("Registration failed:", error);
+      setMessage("❌ Registration failed. Try again.");
+    }
   };
 
   return (
@@ -30,8 +55,8 @@ export default function RegisterTab() {
           </label>
           <input
             type="text"
-            name="firstname"
-            value={form.firstname}
+            name="firstName"
+            value={form.firstName}
             onChange={handleChange}
             required
             className="w-full rounded-lg border border-gray-300 p-2 focus:ring-2 focus:ring-blue-500"
@@ -43,8 +68,8 @@ export default function RegisterTab() {
           </label>
           <input
             type="text"
-            name="lastname"
-            value={form.lastname}
+            name="lastName"
+            value={form.lastName}
             onChange={handleChange}
             required
             className="w-full rounded-lg border border-gray-300 p-2 focus:ring-2 focus:ring-blue-500"
@@ -96,42 +121,6 @@ export default function RegisterTab() {
         />
       </div>
 
-      {/* Security Question */}
-      {/* <div>
-        <label className="block text-sm font-medium text-gray-700">
-          Security Question
-        </label>
-        <select
-          name="question"
-          value={form.question}
-          onChange={handleChange}
-          required
-          className="w-full rounded-lg border border-gray-300 p-2 focus:ring-2 focus:ring-blue-500"
-        >
-          <option value="" disabled>
-            Select your security question
-          </option>
-          <option>What city were you born in?</option>
-          <option>What's your favorite book?</option>
-          <option>What was your first pet's name?</option>
-          <option>What's your favorite travel destination in India?</option>
-          <option>What was your first travel experience?</option>
-        </select>
-      </div> */}
-
-      {/* Answer */}
-      {/* <div>
-        <label className="block text-sm font-medium text-gray-700">Answer</label>
-        <input
-          type="text"
-          name="ans"
-          value={form.ans}
-          onChange={handleChange}
-          required
-          className="w-full rounded-lg border border-gray-300 p-2 focus:ring-2 focus:ring-blue-500"
-        />
-      </div> */}
-
       {/* Buttons */}
       <div className="flex justify-center gap-4">
         <input
@@ -146,6 +135,13 @@ export default function RegisterTab() {
           Create Account
         </button>
       </div>
+
+      {/* Message */}
+      {message && (
+        <p className="text-center mt-4 text-sm font-medium text-red-500">
+          {message}
+        </p>
+      )}
     </form>
   );
 }
