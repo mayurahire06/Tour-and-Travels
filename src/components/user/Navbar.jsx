@@ -5,7 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import { 
   faMountain, faUserCog, faChevronDown, faBars, faTimes,
-  faUser, faCog, faKey, faBell, faSignOutAlt 
+  faUser, faCog, faKey, faSignOutAlt 
 } from '@fortawesome/free-solid-svg-icons';
 
 const Navbar = ({ user }) => {
@@ -70,8 +70,8 @@ const Navbar = ({ user }) => {
                 className="flex items-center text-white hover:text-gray-300 focus:outline-none"
               >
                 <FontAwesomeIcon icon={faUserCog} className="mr-2" />
-                {user ? user.name : 'Guest'}
-                <FontAwesomeIcon 
+                  {user}  
+                  <FontAwesomeIcon 
                   icon={faChevronDown} 
                   className={`ml-2 text-sm transition-transform duration-200 ${isProfileOpen ? 'rotate-180' : ''}`} 
                 />
