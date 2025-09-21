@@ -352,7 +352,7 @@ export default function TourDetailsPage() {
                           </p>
                         </div>
                         <Link
-                          to={`/tour/${relatedTour.id}`}
+                          to={`/tours/${relatedTour.id}`}
                           className="px-4 py-2 bg-orange-600 text-white text-sm rounded-md hover:bg-orange-700 transition-colors font-semibold"
                         >
                           View
