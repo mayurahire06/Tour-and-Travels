@@ -6,13 +6,13 @@ import { useLocation } from "react-router-dom";
 export default function BookingPage() {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
-  const [travelerDetails, setTravelerDetails] = useState([]);
+  // const [travelerDetails, setTravelerDetails] = useState([]);
   const [itineraryContent, setItineraryContent] = useState("");
-  const [tourMembers, setTourMembers] = useState(0);
-  const [transportType, setTransportType] = useState("");
-  const [transportPrice, setTransportPrice] = useState(0);
-  const [basePrice, setBasePrice] = useState(0);
-  const [totalPrice, setTotalPrice] = useState(0);
+  // const [tourMembers, setTourMembers] = useState(0);
+  // const [transportType, setTransportType] = useState("");
+  // const [transportPrice, setTransportPrice] = useState(0);
+  // const [basePrice, setBasePrice] = useState(0);
+  // const [totalPrice, setTotalPrice] = useState(0);
 
   const [activeAccordion, setActiveAccordion] = useState("add-ons");
   const location = useLocation();
@@ -38,30 +38,30 @@ export default function BookingPage() {
     const mockSessionData = {
       itineraryContent:
         "Day 1: Arrival\n- Arrive at destination\n- Check-in to hotel\n**Welcome dinner\n\nDay 2: Sightseeing\n- Visit landmarks\n- Local market tour",
-      travelerDetails: JSON.stringify([
-        { name: "John Doe", age: "30", gender: "Male" },
-        { name: "Jane Doe", age: "28", gender: "Female" },
-      ]),
-      members: "2",
-      transportType: "bus",
-      transportationPrice: 5000,
-      title: "Amazing Tour Package",
-      basePrice: 10000,
-      formattedTotalPrice: 15000,
+      // travelerDetails: JSON.stringify([
+      //   { name: "John Doe", age: "30", gender: "Male" },
+      //   { name: "Jane Doe", age: "28", gender: "Female" },
+      // ]),
+      // members: "2",
+      // transportType: "bus",
+      // transportationPrice: 5000,
+      // title: "Amazing Tour Package",
+      // basePrice: 10000,
+      // formattedTotalPrice: 15000,
     };
 
     setItineraryContent(mockSessionData.itineraryContent);
     try {
-      setTravelerDetails(JSON.parse(mockSessionData.travelerDetails));
+      // setTravelerDetails(JSON.parse(mockSessionData.travelerDetails));
     } catch (e) {
       console.error("Error parsing traveler details:", e);
-      setTravelerDetails([]);
+      // setTravelerDetails([]);
     }
-    setTourMembers(parseInt(mockSessionData.members) || 0);
-    setTransportType(mockSessionData.transportType || "");
-    setTransportPrice(mockSessionData.transportationPrice || 0);
-    setBasePrice(mockSessionData.basePrice || 0);
-    setTotalPrice(mockSessionData.formattedTotalPrice || 0);
+    // setTourMembers(parseInt(mockSessionData.members) || 0);
+    // setTransportType(mockSessionData.transportType || "");
+    // setTransportPrice(mockSessionData.transportationPrice || 0);
+    // setBasePrice(mockSessionData.basePrice || 0);
+    // setTotalPrice(mockSessionData.formattedTotalPrice || 0);
   }, [navigate]);
 
   const toggleAccordion = (section) => {
