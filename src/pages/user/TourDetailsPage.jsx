@@ -134,14 +134,15 @@ export default function TourDetailsPage() {
         body: JSON.stringify(payload),
       });
 
-      console.log("Booking response: ", response);
-      console.log("Booking response status:", response.status); // Log status for debugging
+      // console.log("Booking response: ", response);
+      // console.log("Booking response status:", response.status); // Log status for debugging
 
 
       if (response.ok) {
         const data = await response.json();
+        // console.log("Booking successful: ", data); // Log for debugging
         // Redirect to payment page with booking ID
-        navigate(`/payment/${data.id}`);
+        navigate(`booking/${data.id}`);
       } else {
         const errorData = await response.json();
         console.error("Backend error:", errorData); // Log for debugging
