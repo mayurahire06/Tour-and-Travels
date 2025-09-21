@@ -1,13 +1,25 @@
-import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import React, { useEffect } from "react";
 
 export default function Logout() {
   const navigate = useNavigate();
 
-  useEffect(() => {
+  const handleLogout = () => {
+    // Clear localStorage
+    localStorage.removeItem("token");
     localStorage.removeItem("user");
-    navigate("/auth"); // Redirect to login/auth page
-  }, [navigate]);
+    localStorage.removeItem("userId");
 
-  return null;
+    // Dispatch custom event
+    window.dispatchEvent(new Event("localStorageUserChanged"));
+
+    // Navigate to home or login page
+    navigate("/auth");
+  };
+
+  useEffect(() => {
+    handleLogout();
+  }, []);
+
+  return null; // Or render a loading spinner/message if needed
 }
