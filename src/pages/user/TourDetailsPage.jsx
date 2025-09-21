@@ -85,7 +85,6 @@ export default function TourDetailsPage() {
       };
 
       const userId = localStorage.getItem("userId"); // Assuming user ID is stored in localStorage
-      console.log("user id in tour details page:", userId); //working
 
       // Send POST request to backend
       const response = await fetch(`http://localhost:9090/api/bookings/user/${userId}`, {

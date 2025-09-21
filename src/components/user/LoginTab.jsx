@@ -18,19 +18,22 @@ export default function LoginTab() {
       // Call your backend login API
       const response = await axios.post("http://localhost:9090/api/users/login", form);
 
-      if (response.data && response.data.user) {
-        // Save token/user data in localStorage
+      // console.log("Login successful resonse:", response);
+      // console.log("Login successful response.data:", response.data.user.firstName);
+
+      if (response.status === 200) {
+        // Save token/user data if needed
         localStorage.setItem("token", response.data.status);
-        localStorage.setItem("user", JSON.stringify(response.data.user));
+        localStorage.setItem("user", JSON.stringify(response.data.user.firstName));
         localStorage.setItem("userId", response.data.user.id);
 
-        // Dispatch a custom event to notify of localStorage change
-        window.dispatchEvent(new Event("localStorageUserChanged"));
+        // localStorage.clear();
 
+        // Redirect to dashboard or home page
         navigate("/"); 
       }
     } catch (err) {
-      setError("Invalid email or password", err);
+      setError("Invalid email or password ", err);
     }
   };
 
