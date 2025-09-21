@@ -13,6 +13,7 @@ const initialFormState = {
   endDate: "",
   duration: "",
   capacity: "",
+  source : "",
   destination: "",
   transportation: "",
   itinerary: "",
@@ -105,6 +106,7 @@ const AddTour = () => {
         endDate: form.endDate,
         duration: form.duration,
         capacity: form.capacity,
+        source: form.source,
         destination: form.destination,
         transportation: form.transportation,
         itinerary: form.itinerary,
@@ -230,6 +232,17 @@ const AddTour = () => {
                 ></textarea>
               </div>
 
+              <div className="relative">
+                <input
+                  type="text"
+                  name="source"
+                  value={form.source}
+                  onChange={handleChange}
+                  required
+                  placeholder="Source *"
+                  className="w-full border-b-2 border-gray-300 focus:border-blue-500 rounded-md px-4 py-2 text-lg text-gray-800 focus:outline-none transition-colors duration-200"
+                />
+              </div>
               <div className="relative">
                 <input
                   type="text"

@@ -16,6 +16,7 @@ export const ToursProvider = ({ children }) => {
       );
       // Add 0.5s delay before updating tours
       setTimeout(() => {
+        // console.log("Fetched tours:", res.data);
         setTours(res.data);
         setLoading(false);
       }, 1000); // 500ms delay

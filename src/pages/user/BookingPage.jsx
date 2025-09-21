@@ -18,7 +18,9 @@ export default function BookingPage() {
   const location = useLocation();
   const booking = location.state?.booking;
   const tp = location.state?.tp || 0;
+  const tour = location.state?.tour1 || {};
 
+  console.log("Tour state from booking page: ", tour);
 
   // console.log("Location state:", location.state.travelers.name); // Debugging line
   // const { totalPrice } = location.state || {};
@@ -68,7 +70,7 @@ export default function BookingPage() {
 
   const handlePaymentSubmit = (e) => {
     e.preventDefault();
-    navigate("ticket");
+    navigate("ticket", {state: { tour: tour, booking: booking }});
   };
 
   const renderItinerary = () => {

@@ -10,6 +10,7 @@ export default function TourDetailsPage() {
 
   // Find the tour
   const tour = tours.find((t) => t.id.toString() === tourId);
+  // console.log("Tour found from tour details page:  ", tour);
 
   // State
   const [selectedImage, setSelectedImage] = useState("");
@@ -144,7 +145,7 @@ export default function TourDetailsPage() {
         console.log("Booking successful: ", data); // Log for debugging
         // Redirect to payment page with booking ID
         // navigate(`booking/${data.id}`, { state: { booking: data, totalPrice } });
-        navigate(`booking/${data.id}`, { state: { booking: data, tp: totalPrice } });
+        navigate(`booking/${data.id}`, { state: { booking: data, tp: totalPrice, tour1:tour } });
       } else {
         const errorData = await response.json();
         console.error("Backend error:", errorData); // Log for debugging
@@ -170,6 +171,12 @@ export default function TourDetailsPage() {
             <h1 className="text-3xl md:text-4xl font-bold text-gray-800">
               {tour.title}
             </h1>
+            <p className="text-gray-600 mt-2 flex items-center">
+              <FaMapMarkerAlt className="mr-2 text-gray-400" />
+              {tour.source}
+              {/* {console.log(" source from tour context in tour details page ", tour.source)} */}
+            </p>
+            <b>To</b>
             <p className="text-gray-600 mt-2 flex items-center">
               <FaMapMarkerAlt className="mr-2 text-gray-400" />
               {tour.destination}

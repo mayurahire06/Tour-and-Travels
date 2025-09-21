@@ -4,21 +4,27 @@ import { FaMapMarkerAlt, FaCalendarAlt, FaBus, FaUsers } from "react-icons/fa";
 
 export default function TicketPage() {
   const navigate = useNavigate();
-  const location = useLocation();
   const [user, setUser] = useState(null);
-  const [travelerDetails, setTravelerDetails] = useState([]);
+//   const [travelerDetails, setTravelerDetails] = useState([]);
   const [itineraryContent, setItineraryContent] = useState("");
-  const [source, setSource] = useState("");
-  const [destination, setDestination] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
-  const [transportType, setTransportType] = useState("");
-  const [members, setMembers] = useState(0);
-  const [totalPrice, setTotalPrice] = useState(0);
-  const [title, setTitle] = useState("");
+//   const [source, setSource] = useState("");
+//   const [destination, setDestination] = useState("");
+//   const [startDate, setStartDate] = useState("");
+//   const [endDate, setEndDate] = useState("");
+//   const [transportType, setTransportType] = useState("");
+//   const [members, setMembers] = useState(0);
+//   const [totalPrice, setTotalPrice] = useState(0);
+//   const [title, setTitle] = useState("");
   const [lastname, setLastname] = useState("");
-  const [departureTime, setDepartureTime] = useState("");
-  const [arrivalTime, setArrivalTime] = useState("");
+//   const [departureTime, setDepartureTime] = useState("");
+//   const [arrivalTime, setArrivalTime] = useState("");
+
+  const location = useLocation();
+  const booking = location.state?.booking;
+  const tour = location.state?.tour;
+
+    // console.log("Tour data in TicketPage:", tour); // Debugging line
+    // console.log("Booking data in TicketPage:", booking); // Debugging line
 
   // Format current date as "DD MMM YYYY"
   const currentDate = new Date().toLocaleDateString("en-GB", {
@@ -43,30 +49,36 @@ export default function TicketPage() {
     const state = location.state || {};
     setItineraryContent(state.itineraryContent || "");
     try {
-      setTravelerDetails(JSON.parse(state.travelerDetails || "[]"));
+    //   setTravelerDetails(JSON.parse(state.travelerDetails || "[]"));
     } catch (e) {
       console.error("Error parsing traveler details:", e);
-      setTravelerDetails([]);
+    //   setTravelerDetails([]);
     }
-    setSource(state.source || "");
-    setDestination(state.destination || "");
-    setStartDate(state.startDate || "");
-    setEndDate(state.endDate || "");
-    setTransportType(state.transportType || "");
-    setMembers(parseInt(state.members) || 0);
-    setTotalPrice(state.formattedTotalPrice || 0);
-    setTitle(state.title || "Amazing Tour Package");
-    setDepartureTime(state.departureTime || ""); // Mock if not passed
-    setArrivalTime(state.arrivalTime || ""); // Mock if not passed
+    // setSource(state.source || "");
+    // setDestination(state.destination || "");
+    // setStartDate(state.startDate || "");
+    // setEndDate(state.endDate || "");
+    // setTransportType(state.transportType || "");
+    // setMembers(parseInt(state.members) || 0);
+    // setTotalPrice(state.formattedTotalPrice || 0);
+    // setTitle(state.title || "Amazing Tour Package");
+    // setDepartureTime(state.departureTime || ""); // Mock if not passed
+    // setArrivalTime(state.arrivalTime || ""); // Mock if not passed
   }, [navigate, location.state]);
 
   // Render itinerary content
   const renderItinerary = () => {
     if (!itineraryContent) {
-      return <p className="text-gray-500">No itinerary information available for this tour.</p>;
+      return (
+        <p className="text-gray-500">
+          No itinerary information available for this tour.
+        </p>
+      );
     }
 
-    const days = itineraryContent.split("\n\n").filter((day) => day.trim() !== "");
+    const days = itineraryContent
+      .split("\n\n")
+      .filter((day) => day.trim() !== "");
     return days.map((day, index) => {
       const lines = day.split("\n").filter((line) => line.trim() !== "");
       const dayTitle = lines[0];
@@ -78,14 +90,22 @@ export default function TicketPage() {
           <div className="space-y-3 pl-4">
             {lines.slice(1).map((activity, idx) => {
               const isHighlight = activity.startsWith("**");
-              const cleanActivity = isHighlight ? activity.substring(2).trim() : activity;
+              const cleanActivity = isHighlight
+                ? activity.substring(2).trim()
+                : activity;
               return (
                 <div
                   key={idx}
-                  className={`activity-item ${isHighlight ? "font-semibold text-gray-800" : "text-gray-600"}`}
+                  className={`activity-item ${
+                    isHighlight
+                      ? "font-semibold text-gray-800"
+                      : "text-gray-600"
+                  }`}
                 >
                   {isHighlight ? (
-                    <span className="bg-yellow-100 px-2 py-1 rounded">{cleanActivity}</span>
+                    <span className="bg-yellow-100 px-2 py-1 rounded">
+                      {cleanActivity}
+                    </span>
                   ) : (
                     cleanActivity
                   )}
@@ -171,23 +191,23 @@ export default function TicketPage() {
           {/* Ticket Body */}
           <div className="flex flex-col md:flex-row gap-6">
             <div className="flex-1">
-              <h2 className="text-2xl font-bold text-gray-800 mb-4">{title}</h2>
+              <h2 className="text-2xl font-bold text-gray-800 mb-4">{tour.title}</h2>
 
               {/* Destination/Route */}
               <div className="flex items-start mb-4">
                 <FaMapMarkerAlt className="text-gray-600 mr-2 mt-1" />
                 <div>
-                  {source ? (
+                  {tour.source ? (
                     <>
                       <p className="text-sm text-gray-600">Route</p>
                       <p className="font-medium">
-                        {source} <strong>to</strong> {destination}
+                        {tour.source} <strong>to</strong> {tour.destination}
                       </p>
                     </>
                   ) : (
                     <>
                       <p className="text-sm text-gray-600">Destination</p>
-                      <p className="font-medium">Lets meet at: {destination}</p>
+                      <p className="font-medium">Lets meet at: {tour.destination}</p>
                     </>
                   )}
                 </div>
@@ -199,7 +219,7 @@ export default function TicketPage() {
                 <div>
                   <p className="text-sm text-gray-600">Travel Period</p>
                   <p className="font-medium">
-                    {startDate} - {endDate}
+                    {tour.startDate} - {tour.endDate}
                   </p>
                 </div>
               </div>
@@ -209,9 +229,9 @@ export default function TicketPage() {
                 <FaBus className="text-gray-600 mr-2 mt-1" />
                 <div>
                   <p className="text-sm text-gray-600">Transport</p>
-                  <p className="font-medium">{transportType || "None"}</p>
+                  <p className="font-medium">{booking.transportation || "None"}</p>
                   <div className="text-sm text-gray-500 mt-1">
-                    {source ? (
+                    {tour.source ? (
                       <>
                         <div className="flex items-center gap-1">
                           <svg
@@ -228,7 +248,7 @@ export default function TicketPage() {
                             <circle cx="12" cy="12" r="10"></circle>
                             <polyline points="12 6 12 12 16 14"></polyline>
                           </svg>
-                          <span>Departure Time: {departureTime}</span>
+                          <span>Departure Time: {tour.startDate}</span>
                         </div>
                         <div className="flex items-center gap-1 mt-1">
                           <svg
@@ -245,7 +265,7 @@ export default function TicketPage() {
                             <circle cx="12" cy="12" r="10"></circle>
                             <polyline points="12 6 12 12 16 14"></polyline>
                           </svg>
-                          <span>Arrival Time: {arrivalTime}</span>
+                          <span>Arrival Time: {tour.endDate}</span>
                         </div>
                       </>
                     ) : (
@@ -275,11 +295,12 @@ export default function TicketPage() {
               <div className="flex items-start mb-4">
                 <FaUsers className="text-gray-600 mr-2 mt-1" />
                 <div>
-                  <p className="text-sm text-gray-600">Travelers ({members})</p>
+                  <p className="text-sm text-gray-600">Travelers ({booking.members})</p>
                   <div className="text-sm text-gray-500">
-                    {travelerDetails.map((traveler, index) => (
+                    {booking.travelers.map((traveler, index) => (
                       <p key={index}>
-                        <strong>{traveler.name}:</strong> ({traveler.age} yrs, {traveler.gender})
+                        <strong>{traveler.name}:</strong> ({traveler.age} yrs,{" "}
+                        {traveler.gender})
                       </p>
                     ))}
                   </div>
@@ -298,7 +319,9 @@ export default function TicketPage() {
                     height="150"
                   />
                 </div>
-                <p className="text-sm text-gray-600 text-center mt-2">Scan to download ticket</p>
+                <p className="text-sm text-gray-600 text-center mt-2">
+                  Scan to download ticket
+                </p>
               </div>
               <div className="text-center bg-green-100 p-4 rounded">
                 <p className="text-lg font-bold text-green-600">CONFIRMED</p>
@@ -317,12 +340,14 @@ export default function TicketPage() {
           <div className="flex justify-between">
             <div>
               <p className="text-sm text-gray-600">Total Amount Paid</p>
-              <p className="text-xl font-bold">₹{totalPrice}</p>
-              <p className="text-sm text-gray-600">for {members} traveler(s)</p>
+              <p className="text-xl font-bold">₹{booking.totalPrice}</p>
+              <p className="text-sm text-gray-600">for {booking.members} traveler(s)</p>
             </div>
             <div className="text-right">
               <p className="text-sm text-gray-600">Booked by</p>
-              <p className="font-medium">{user?.username} {lastname}</p>
+              <p className="font-medium">
+                {user?.username} {lastname}
+              </p>
               <p className="text-sm text-gray-600">on {currentDate}</p>
             </div>
           </div>
@@ -330,9 +355,13 @@ export default function TicketPage() {
           {/* Footer */}
           <hr className="my-6" />
           <div className="text-center text-sm text-gray-600">
-            <p>Thank you for choosing ExploreEase: India Edition. We wish you a pleasant journey!</p>
+            <p>
+              Thank you for choosing ExploreEase: India Edition. We wish you a
+              pleasant journey!
+            </p>
             <p className="mt-1">
-              For any assistance, contact us at support@exploreease.india or call +91-9876543210
+              For any assistance, contact us at support@exploreease.india or
+              call +91-9876543210
             </p>
           </div>
         </div>
