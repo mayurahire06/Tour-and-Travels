@@ -13,6 +13,7 @@ import MyToursPage from "./pages/user/MyToursPage";
 import PrivateRoute from "./components/user/PrivateRoute";
 import ProfilePage from "./pages/user/ProfilePage";
 import AuthPage from "./pages/user/AuthPage";
+import Logout from "./components/user/Logout";
 
 // import TourDetailsPage from "./pages/user/TourDetailsPage";
 
@@ -38,6 +39,7 @@ function App() {
 
         <Route path="/" element={<HomePage />} />
         <Route path="/category/:catId" element={<HomePage />} />
+        <Route path="/logout" element={<Logout />} />
 
         <Route path="/admin/*" element={<AdminRoutes />} />
         {/* This is for testing */}
