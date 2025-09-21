@@ -41,10 +41,11 @@ export default function TourDetailsPage() {
   // Memoized total price
   const totalPrice = useMemo(() => {
     if (!tour) return 0;
-    const transportPrice =
-      selectedTransport === tour.transportation ? tour.tdPrice : 0;
-    return (tour.tdPrice + transportPrice) * travelers;
-  }, [travelers, selectedTransport, tour]);
+    // const transportPrice = selectedTransport === tour.transportation ? tour.tdPrice : 0;
+    // return (tour.tdPrice + transportPrice) * travelers;
+    return (tour.tdPrice) * travelers;
+  // }, [travelers, selectedTransport, tour]);
+  }, [travelers, tour]);
 
   // Format currency
   const formatCurrency = (amount) =>
@@ -140,9 +141,10 @@ export default function TourDetailsPage() {
 
       if (response.ok) {
         const data = await response.json();
-        // console.log("Booking successful: ", data); // Log for debugging
+        console.log("Booking successful: ", data); // Log for debugging
         // Redirect to payment page with booking ID
-        navigate(`booking/${data.id}`);
+        // navigate(`booking/${data.id}`, { state: { booking: data, totalPrice } });
+        navigate(`booking/${data.id}`, { state: { booking: data, tp: totalPrice } });
       } else {
         const errorData = await response.json();
         console.error("Backend error:", errorData); // Log for debugging
