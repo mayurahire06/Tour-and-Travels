@@ -8,6 +8,7 @@ import Destinations from "@/components/user/Destinations";
 import Testimonials from "@/components/user/Testimonials"; // Create this component
 import { fetchTestimonials } from "@/api";
 import WhyChooseUs from "@/components/user/WhyChooseUs";
+import Feedback from "../../components/user/Feedback";
 
 const HomePage = () => {
   const { catId } = useParams();
@@ -49,7 +50,7 @@ const HomePage = () => {
     new Map(
       tours.map((tour) => [
         tour.destination.toLowerCase(),
-        { t_id: tour.id, dest: tour.destination },
+        { t_id: tour.id, dest: tour.destination }, //check it here (t_id: tour.id) 
       ])
     ).values()
   );
@@ -61,6 +62,7 @@ const HomePage = () => {
       <Destinations destinations={destinations} />
       <WhyChooseUs />
       <Testimonials testimonials={testimonials} /> {/* ✅ render component */}
+      <Feedback />
       <Footer />
     </>
   );

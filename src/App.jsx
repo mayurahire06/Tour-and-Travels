@@ -13,6 +13,7 @@ import Logout from "./components/user/Logout";
 import { AuthProvider } from "./AuthContext"; // Import the AuthProvider
 import BookingPage from "./pages/user/BookingPage";
 import TicketPage from "./pages/user/TicketPage";
+import Feedback from "./components/user/Feedback";
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
             <Route path="/tours/:tourId" element={<TourDetailsPage />} />
             <Route path="/tours/:tourId/booking/:bookingId" element={<BookingPage />} />
             <Route path="/tours/:tourId/booking/:bookingId/ticket" element={<TicketPage />} />
+            {/* <Route path="/user/feedback" element={<Feedback />} /> */}
           </Route>
           <Route path="/" element={<HomePage />} />
           <Route path="/category/:catId" element={<HomePage />} />

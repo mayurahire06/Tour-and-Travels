@@ -20,7 +20,7 @@ export default function BookingPage() {
   const tp = location.state?.tp || 0;
   const tour = location.state?.tour1 || {};
 
-  console.log("Tour state from booking page: ", tour);
+  // console.log("Tour state from booking page: ", tour);
 
   // console.log("Location state:", location.state.travelers.name); // Debugging line
   // const { totalPrice } = location.state || {};
