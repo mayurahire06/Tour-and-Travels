@@ -166,14 +166,7 @@ const Navbar = () => {
                     Logout
                   </Link>
                 </>
-                {/* ) : (
-                  <Link
-                    to="/auth"
-                    className="flex items-center px-4 py-2 text-gray-800 hover:bg-gray-100"
-                  >
-                    <FontAwesomeIcon icon={faUser} className="mr-2 w-4" /> Login
-                  </Link>
-                )} */}
+                
               </div>
             </div>
           </div>
@@ -191,42 +184,7 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      {/* <div
-        className={`md:hidden bg-[#212529] transition-all duration-300 ease-in-out overflow-hidden ${
-          isMobileMenuOpen ? "max-h-96" : "max-h-0"
-        }`}
-      > */}
-        {/* <div className="flex flex-col items-start space-y-4 p-4">
-          <NavLinks />
-          <div className="border-t border-gray-700 w-full pt-4">
-            {/* {user ? ( */}
-            {/* <> */}
-              {/* <Link
-                to="/profile"
-                className="flex items-center text-white hover:text-gray-300 font-bold"
-              >
-                <FontAwesomeIcon icon={faUser} className="mr-2 w-4" /> Profile
-              </Link>
-              <Link
-                to="/logout"
-                className="flex items-center text-white hover:text-gray-300 font-bold mt-4"
-              >
-                <FontAwesomeIcon icon={faSignOutAlt} className="mr-2 w-4" />{" "}
-                Logout
-              </Link> */}
-            {/* </> */} 
-            {/* ) : ( */}
-            {/* <Link
-                to="/auth"
-                className="flex items-center text-white hover:text-gray-300 font-bold"
-              >
-                <FontAwesomeIcon icon={faUser} className="mr-2 w-4" /> Login
-              </Link> */}
-            {/* )} */}
-          {/* </div> */}
-        {/* </div> */}
-      {/* </div> */}
+    
     </nav>
   );
 };
