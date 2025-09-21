@@ -103,11 +103,20 @@ export default function TourDetailsPage() {
         return;
       }
 
-      // Prepare payload for the backend
+      // Validate tourId
+      if (!tourId) {
+        setError("Invalid tour ID. Please select a valid tour.");
+        return;
+      }
+
+      // Prepare payload for the backend, matching BookingDTO
       const payload = {
         userId: parseInt(userId),
+        tourId: parseInt(tourId), // Include tourId
         members: travelers,
-        bookingDate: tour.startDate, // Use tour start date as booking date
+        bookingDate: tour.startDate,
+        totalPrice: totalPrice, // Include totalPrice
+        transportation: selectedTransport === "none" ? null : selectedTransport, // Include transportation
         travelers: travelerDetails.map((traveler) => ({
           name: traveler.name,
           age: parseInt(traveler.age),
@@ -115,17 +124,19 @@ export default function TourDetailsPage() {
         })),
       };
 
-      console.log("Booking payload going to submit :", payload);
-
       // Send POST request to backend
       const response = await fetch("http://localhost:9090/api/bookings", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${localStorage.getItem("token")}`, // Include token if required
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
         body: JSON.stringify(payload),
       });
+
+      console.log("Booking response: ", response);
+      console.log("Booking response status:", response.status); // Log status for debugging
+
 
       if (response.ok) {
         const data = await response.json();
@@ -133,6 +144,7 @@ export default function TourDetailsPage() {
         navigate(`/payment/${data.id}`);
       } else {
         const errorData = await response.json();
+        console.error("Backend error:", errorData); // Log for debugging
         setError(errorData.message || "Booking failed. Please try again.");
       }
     } catch (error) {
@@ -231,14 +243,6 @@ export default function TourDetailsPage() {
                     <span className="text-gray-700">
                       {travelers} {travelers > 1 ? "travelers" : "traveler"}
                     </span>
-                    {/* Uncomment if you want to allow adding travelers directly here */}
-                    {/* <button
-                      type="button"
-                      className="text-orange-600 hover:text-orange-700 text-sm font-medium"
-                      onClick={() => setIsTravelerModalOpen(true)}
-                    >
-                      Add Traveler
-                    </button> */}
                   </div>
                 </div>
 
