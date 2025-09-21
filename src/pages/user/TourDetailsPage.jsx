@@ -11,16 +11,17 @@ export default function TourDetailsPage() {
   // Find the tour
   const tour = tours.find((t) => t.id.toString() === tourId);
 
-  // ✅ State
+  // State
   const [selectedImage, setSelectedImage] = useState("");
   const [travelers, setTravelers] = useState(1);
   const [selectedTransport, setSelectedTransport] = useState("none");
   const [isTravelerModalOpen, setIsTravelerModalOpen] = useState(false);
   const [travelerDetails, setTravelerDetails] = useState([
-    { name: "", age: "", gender: "" }
+    { name: "", age: "", gender: "" },
   ]);
+  const [error, setError] = useState(""); // Add error state for validation
 
-  // ✅ Update selected image when tour changes
+  // Update selected image when tour changes
   useEffect(() => {
     if (tour && tour.images.length > 0) {
       setSelectedImage(tour.images[0].filePath);
@@ -37,7 +38,7 @@ export default function TourDetailsPage() {
     });
   }, [travelers]);
 
-  // ✅ Memoized total price
+  // Memoized total price
   const totalPrice = useMemo(() => {
     if (!tour) return 0;
     const transportPrice =
@@ -45,7 +46,7 @@ export default function TourDetailsPage() {
     return (tour.tdPrice + transportPrice) * travelers;
   }, [travelers, selectedTransport, tour]);
 
-  // ✅ Format currency
+  // Format currency
   const formatCurrency = (amount) =>
     new Intl.NumberFormat("en-IN").format(amount);
 
@@ -60,7 +61,7 @@ export default function TourDetailsPage() {
     );
   };
 
-  // ✅ Related Tours (same destination, different id)
+  // Related Tours (same destination, different id)
   const relatedTours = useMemo(() => {
     if (!tour) return [];
     return tours
@@ -68,45 +69,82 @@ export default function TourDetailsPage() {
       .slice(0, 4);
   }, [tours, tour]);
 
-  // Loading state
-  if (loading) return <p>Loading tour details...</p>;
-  // Not found state
-  if (!tour) return <p>Tour not found.</p>;
+  // Validate traveler details
+  const validateTravelerDetails = () => {
+    for (let i = 0; i < travelerDetails.length; i++) {
+      const traveler = travelerDetails[i];
+      if (!traveler.name || !traveler.age || !traveler.gender) {
+        return `Please fill out all details for Traveler ${i + 1}.`;
+      }
+      if (isNaN(traveler.age) || traveler.age <= 0) {
+        return `Please enter a valid age for Traveler ${i + 1}.`;
+      }
+    }
+    return "";
+  };
 
   // Function to handle booking
   const handleBooking = async () => {
+    // Validate traveler details
+    const validationError = validateTravelerDetails();
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+
+    // Clear any previous errors
+    setError("");
+
     try {
-      // Example payload, adjust as needed for your backend
+      const userId = localStorage.getItem("userId");
+      if (!userId) {
+        setError("User not logged in. Please log in to book a tour.");
+        navigate("/auth");
+        return;
+      }
+
+      // Prepare payload for the backend
       const payload = {
-        tourId: tour.id,
-        travelers: travelerDetails,
-        transportation: selectedTransport,
-        totalPrice,
+        userId: parseInt(userId),
+        members: travelers,
+        bookingDate: tour.startDate, // Use tour start date as booking date
+        travelers: travelerDetails.map((traveler) => ({
+          name: traveler.name,
+          age: parseInt(traveler.age),
+          gender: traveler.gender,
+        })),
       };
 
-      const userId = localStorage.getItem("userId"); // Assuming user ID is stored in localStorage
-      console.log("user id in tour details page:", userId); //working
+      console.log("Booking payload going to submit :", payload);
 
       // Send POST request to backend
-      const response = await fetch(`http://localhost:9090/api/bookings/user/${userId}`, {
+      const response = await fetch("http://localhost:9090/api/bookings", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`, // Include token if required
+        },
         body: JSON.stringify(payload),
       });
 
       if (response.ok) {
-        // Optionally get booking ID from response
         const data = await response.json();
-        // Redirect to payment page, pass booking ID if needed
-        navigate(`/payment/${data.bookingId}`);
+        // Redirect to payment page with booking ID
+        navigate(`/payment/${data.id}`);
       } else {
-        // Handle error (show message, etc.)
-        alert("Booking failed. Please try again.");
+        const errorData = await response.json();
+        setError(errorData.message || "Booking failed. Please try again.");
       }
     } catch (error) {
-      alert("An error occurred. Please try again.", error);
+      setError("An error occurred. Please try again.");
+      console.error("Booking error:", error);
     }
   };
+
+  // Loading state
+  if (loading) return <p>Loading tour details...</p>;
+  // Not found state
+  if (!tour) return <p>Tour not found.</p>;
 
   return (
     <div className="bg-gray-50 py-8 font-sans">
@@ -193,14 +231,14 @@ export default function TourDetailsPage() {
                     <span className="text-gray-700">
                       {travelers} {travelers > 1 ? "travelers" : "traveler"}
                     </span>
+                    {/* Uncomment if you want to allow adding travelers directly here */}
                     {/* <button
                       type="button"
-                      className="text-orange-600 hover:text-orange-700 text-sm font-medium" */}
-                      {/* // onClick={() => setTravelers((t) => t + 1)}
-                      // onClick={() => setIsTravelerModalOpen(true)} // <-- Add this */}
-                    {/* > */}
-                      {/* Add Traveler */}
-                    {/* </button> */}
+                      className="text-orange-600 hover:text-orange-700 text-sm font-medium"
+                      onClick={() => setIsTravelerModalOpen(true)}
+                    >
+                      Add Traveler
+                    </button> */}
                   </div>
                 </div>
 
@@ -239,6 +277,10 @@ export default function TourDetailsPage() {
                   </div>
                 </div>
 
+                {error && (
+                  <p className="text-sm text-red-600 text-center">{error}</p>
+                )}
+
                 <button
                   type="button"
                   className="w-full py-3 bg-orange-600 text-white rounded-md font-semibold hover:bg-orange-700 transition-colors shadow"
@@ -259,10 +301,6 @@ export default function TourDetailsPage() {
               <FaInfoCircle className="text-blue-500 mt-1 mr-3 flex-shrink-0" />
               <p className="text-gray-700">{tour.description}</p>
             </div>
-            {/* <div className="flex items-start">
-              <FaHotel className="text-green-500 mt-1 mr-3 flex-shrink-0" />
-              <p className="text-gray-700">{tour.hotel}</p>
-            </div> */}
             <div className="flex items-start">
               <FaMapMarkerAlt className="text-red-400 mt-1 mr-3 flex-shrink-0" />
               <p className="text-gray-700 font-medium">{tour.destination}</p>
@@ -354,6 +392,9 @@ export default function TourDetailsPage() {
             <p className="text-sm text-gray-500 text-center mb-6">
               Maximum {tour.capacity} travelers allowed
             </p>
+            {error && (
+              <p className="text-sm text-red-600 text-center mb-4">{error}</p>
+            )}
             <div className="space-y-4">
               {travelerDetails.map((traveler, idx) => (
                 <div key={idx} className="border p-3 rounded mb-2">
@@ -411,4 +452,3 @@ export default function TourDetailsPage() {
     </div>
   );
 }
-
