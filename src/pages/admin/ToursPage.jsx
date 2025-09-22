@@ -113,12 +113,19 @@ export default function ToursPage() {
       {/* ✅ status message */}
       {msg && (
         <div
-          className={`mb-4 p-4 rounded ${
+          className={`relative mb-4 p-4 rounded ${
             msg.includes("success")
               ? "bg-green-100 text-green-700"
               : "bg-red-100 text-red-700"
           }`}
         >
+          <button
+            className="absolute top-2 right-2 text-xl text-gray-500 hover:text-gray-800"
+            onClick={() => setMsg("")}
+            aria-label="Close"
+          >
+            &times;
+          </button>
           {msg}
         </div>
       )}
