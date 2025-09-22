@@ -2,20 +2,91 @@ import React, { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { useCategories } from "@/context/CategoriesContext";
 import { useTours } from "@/context/ToursContext";
+import axios from "axios";
 
 export default function ToursPage() {
   const [msg, setMsg] = useState("");
   const { catId } = useParams();
   const navigate = useNavigate();
 
-  // ✅ context hooks
+  // Modal state
+  const [editTour, setEditTour] = useState(null);
+  const [editForm, setEditForm] = useState({
+    title: "",
+    description: "",
+    price: "",
+    destination: "",
+    duration: "",
+    capacity: "",
+  });
+
   const { categories, catLoading } = useCategories();
   const { tours, fetchTours, loading } = useTours();
 
-  // Fetch tours whenever category changes
   useEffect(() => {
     fetchTours(catId);
   }, [catId]);
+
+  // Edit tour handler
+  const handleEdit = (tour) => {
+    setEditTour(tour);
+    setEditForm({
+      title: tour.title,
+      description: tour.description,
+      price: tour.price,
+      destination: tour.destination,
+      duration: tour.duration,
+      capacity: tour.capacity,
+    });
+  };
+
+  // Handle edit form change
+  const handleEditFormChange = (e) => {
+    setEditForm({ ...editForm, [e.target.name]: e.target.value });
+  };
+
+  // Submit edit
+  const handleEditSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await axios.put(
+        `http://localhost:9090/api/tours/${editTour.id}`,
+        editForm
+      );
+
+      console.log("Update response: ", response.data);
+      // if (response.status === 200) {
+        setMsg("Tour updated successfully!");
+        setEditTour(null);
+        fetchTours(catId);
+      // } else {
+      //   setMsg("Failed to update tour.");
+      // }
+    } catch (error) {
+      setMsg("Error updating tour. ", error.message);
+    }
+  };
+
+  // Delete tour handler
+  const handleDelete = async (tourId) => {
+    if (!window.confirm("Are you sure you want to delete this tour?")) return;
+    try {
+      //there is no reponse coming from backend after delete because that returning void
+      await axios.delete(
+        `http://localhost:9090/api/tours/${tourId}`
+      );
+
+      // console.log("Delete response: ", response.data);
+      // if (response.status === 200) {
+        setMsg("Tour deleted successfully!");
+        fetchTours(catId);
+      // } else {
+      //   setMsg("Failed to delete tour.");
+      // }
+    } catch (error) {
+      setMsg("Error deleting tour. ", error.message);
+    }
+  };
 
   if (catLoading || loading) return <p>Loading...</p>;
 
@@ -104,10 +175,16 @@ export default function ToursPage() {
                     </span>
                   </td>
                   <td className="p-2 border space-x-2">
-                    <button className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">
+                    <button
+                      className="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600"
+                      onClick={() => handleEdit(tour)}
+                    >
                       Edit
                     </button>
-                    <button className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+                    <button
+                      className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+                      onClick={() => handleDelete(tour.id)}
+                    >
                       Delete
                     </button>
                   </td>
@@ -123,6 +200,105 @@ export default function ToursPage() {
           </tbody>
         </table>
       </div>
+
+      {/* Edit Modal */}
+      {editTour && (
+        <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg shadow-xl p-6 w-full max-w-md">
+            <h3 className="text-xl font-bold mb-4 text-center">
+              Edit Tour #{editTour.id}
+            </h3>
+            <form onSubmit={handleEditSubmit} className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium mb-1">Title</label>
+                <input
+                  type="text"
+                  name="title"
+                  value={editForm.title}
+                  onChange={handleEditFormChange}
+                  required
+                  className="w-full p-2 border rounded"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">
+                  Description
+                </label>
+                <textarea
+                  name="description"
+                  value={editForm.description}
+                  onChange={handleEditFormChange}
+                  required
+                  className="w-full p-2 border rounded"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Price</label>
+                <input
+                  type="number"
+                  name="price"
+                  value={editForm.price}
+                  onChange={handleEditFormChange}
+                  required
+                  className="w-full p-2 border rounded"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">
+                  Destination
+                </label>
+                <input
+                  type="text"
+                  name="destination"
+                  value={editForm.destination}
+                  onChange={handleEditFormChange}
+                  required
+                  className="w-full p-2 border rounded"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">
+                  Duration (days)
+                </label>
+                <input
+                  type="number"
+                  name="duration"
+                  value={editForm.duration}
+                  onChange={handleEditFormChange}
+                  required
+                  className="w-full p-2 border rounded"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">Capacity</label>
+                <input
+                  type="number"
+                  name="capacity"
+                  value={editForm.capacity}
+                  onChange={handleEditFormChange}
+                  required
+                  className="w-full p-2 border rounded"
+                />
+              </div>
+              <div className="flex justify-end gap-3 mt-4">
+                <button
+                  type="button"
+                  onClick={() => setEditTour(null)}
+                  className="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-100 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+                >
+                  Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
