@@ -15,9 +15,16 @@ export default function ToursPage() {
     title: "",
     description: "",
     price: "",
-    destination: "",
+    startDate: "",
+    endDate: "",
     duration: "",
     capacity: "",
+    source: "",
+    destination: "",
+    transportation: "",
+    tdPrice: "",
+    itinerary: "",
+    categoryId: "",
   });
 
   const { categories, catLoading } = useCategories();
@@ -31,12 +38,19 @@ export default function ToursPage() {
   const handleEdit = (tour) => {
     setEditTour(tour);
     setEditForm({
-      title: tour.title,
-      description: tour.description,
-      price: tour.price,
-      destination: tour.destination,
-      duration: tour.duration,
-      capacity: tour.capacity,
+      title: tour.title || "",
+      description: tour.description || "",
+      price: tour.price || "",
+      startDate: tour.startDate ? tour.startDate.substring(0, 10) : "",
+      endDate: tour.endDate ? tour.endDate.substring(0, 10) : "",
+      duration: tour.duration || "",
+      capacity: tour.capacity || "",
+      source: tour.source || "",
+      destination: tour.destination || "",
+      transportation: tour.transportation || "",
+      tdPrice: tour.tdPrice || "",
+      itinerary: tour.itinerary || "",
+      categoryId: tour.categoryId || "",
     });
   };
 
@@ -49,21 +63,25 @@ export default function ToursPage() {
   const handleEditSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.put(
+      const payload = {
+        ...editForm,
+        price: parseFloat(editForm.price),
+        duration: parseInt(editForm.duration),
+        capacity: parseInt(editForm.capacity),
+        tdPrice: parseFloat(editForm.tdPrice),
+        categoryId: editForm.categoryId ? Number(editForm.categoryId) : null,
+        startDate: editForm.startDate,
+        endDate: editForm.endDate,
+      };
+      await axios.put(
         `http://localhost:9090/api/tours/${editTour.id}`,
-        editForm
+        payload
       );
-
-      console.log("Update response: ", response.data);
-      // if (response.status === 200) {
-        setMsg("Tour updated successfully!");
-        setEditTour(null);
-        fetchTours(catId);
-      // } else {
-      //   setMsg("Failed to update tour.");
-      // }
+      setMsg("Tour updated successfully!");
+      setEditTour(null);
+      fetchTours(catId);
     } catch (error) {
-      setMsg("Error updating tour. ", error.message);
+      setMsg("Error updating tour. " + error.message);
     }
   };
 
@@ -275,6 +293,17 @@ export default function ToursPage() {
                   type="number"
                   name="capacity"
                   value={editForm.capacity}
+                  onChange={handleEditFormChange}
+                  required
+                  className="w-full p-2 border rounded"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-1">End Date</label>
+                <input
+                  type="date"
+                  name="endDate"
+                  value={editForm.endDate}
                   onChange={handleEditFormChange}
                   required
                   className="w-full p-2 border rounded"
