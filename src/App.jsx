@@ -18,26 +18,25 @@ function App() {
   return (
     <Router>
       <Routes>
-        {/* Public Routes */}
-        <Route element={<UserLayout />} >
+        {/* User Layout for user pages */}
+        <Route element={<UserLayout />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="tours/:tourId" element={<TourDetailsPage />} />
-          <Route path="profile" element={<ProfilePage />} />
-          <Route path="/tours/:tourId/booking/:bookingId" element={<BookingPage />} />
-          <Route path="/tours/:tourId/booking/:bookingId/ticket" element={<TicketPage />} />
+          <Route path="/category/:catId" element={<HomePage />} />
+          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/logout" element={<Logout />} />
+
+          {/* Protected user routes */}
+          <Route element={<PrivateRoute />}>
+            <Route path="my-tours" element={<MyToursPage />} />
+            <Route path="user/feedback" element={<Feedback />} />
+            <Route path="tours/:tourId" element={<TourDetailsPage />} />
+            <Route path="profile" element={<ProfilePage />} />
+            <Route path="tours/:tourId/booking/:bookingId" element={<BookingPage />} />
+            <Route path="tours/:tourId/booking/:bookingId/ticket" element={<TicketPage />} />
+          </Route>
         </Route>
 
-        <Route path="/auth" element={<AuthPage />} />
-        <Route path="/category/:catId" element={<HomePage />} />
-        <Route path="/logout" element={<Logout />} />
-
-        {/* Protected Routes */}
-        <Route element={<PrivateRoute />}>
-          <Route path="/my-tours" element={<MyToursPage />} />
-          <Route path="/user/feedback" element={<Feedback />} />
-        </Route>
-
-        {/* Admin Routes */}
+        {/* Admin routes (no UserLayout) */}
         <Route path="/admin/*" element={<AdminRoutes />} />
       </Routes>
     </Router>

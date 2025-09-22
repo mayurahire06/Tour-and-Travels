@@ -17,7 +17,7 @@ export default function AdminRoutes() {
       <Routes>
         <Route path="/" element={<AdminLayout />}>
           <Route path="dashboard" element={<AdminDashboard />} />
-          <Route path="login" element={<AdminLogin />} />
+          {/* <Route path="login" element={<AdminLogin />} /> */}
           <Route path="users" element={<Users />} />
           <Route path="feedback" element={<Feedback />} />
           <Route path="bookings" element={<ViewBookings />} />
@@ -26,6 +26,7 @@ export default function AdminRoutes() {
           {/* This is Path Params*/}
           <Route path="tours/category/:catId" element={<ToursPage />} /> {/* New Route for category filtering */}
         </Route>
+        <Route path="/login" element={<AdminLogin />} />
       </Routes>
     </>
   );

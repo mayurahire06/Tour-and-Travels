@@ -18,16 +18,16 @@ export default function AdminDashboard() {
     categoryRevenue: {},
   });
 
-  useEffect(() => {
-    // Fetch dashboard data
-    fetch("http://localhost:8080/api/admin/dashboard")
-      .then((res) => res.json())
-      .then((data) => {
-        setStats(data.stats);
-        setInsights(data.insights);
-      })
-      .catch((err) => console.error("Dashboard fetch error:", err));
-  }, []);
+  // useEffect(() => {
+  //   // Fetch dashboard data
+  //   fetch("http://localhost:9090/api/admin/dashboard")
+  //     .then((res) => res.json())
+  //     .then((data) => {
+  //       setStats(data.stats);
+  //       setInsights(data.insights);
+  //     })
+  //     .catch((err) => console.error("Dashboard fetch error:", err));
+  // }, []);
 
   return (
     <div className="p-4 space-y-6">

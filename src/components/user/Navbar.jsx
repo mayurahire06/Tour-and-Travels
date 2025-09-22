@@ -6,8 +6,8 @@ import {
   faMountain,
   faUserCog,
   faChevronDown,
-  faBars,
-  faTimes,
+  // faBars,
+  // faTimes,
   faUser,
   faCog,
   faKey,
@@ -16,7 +16,7 @@ import {
 
 const Navbar = () => {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  // const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [user, setUser] = useState(null);
 
   const location = useLocation();
@@ -53,9 +53,9 @@ const Navbar = () => {
   }, []);
 
   // Close mobile menu on navigation
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location]);
+  // useEffect(() => {
+  //   setIsMobileMenuOpen(false);
+  // }, [location]);
 
   const NavLinks = () => (
     <>
@@ -172,7 +172,7 @@ const Navbar = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <button
+          {/* <button
             className="md:hidden text-white focus:outline-none"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
@@ -180,7 +180,7 @@ const Navbar = () => {
               icon={isMobileMenuOpen ? faTimes : faBars}
               className="h-6 w-6"
             />
-          </button>
+          </button> */}
         </div>
       </div>
 
