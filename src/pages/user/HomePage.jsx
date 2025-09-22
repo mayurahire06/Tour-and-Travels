@@ -61,7 +61,8 @@ const HomePage = () => {
       <FeaturedPackages tours={tours} loading={loading} ref={packagesSectionRef} />
       <Destinations destinations={destinations} />
       <WhyChooseUs />
-      <Testimonials testimonials={testimonials} /> {/* ✅ render component */}
+      {/* <Testimonials testimonials={testimonials} /> ✅ render component */}
+      <Testimonials />
       <Feedback />
       <Footer />
     </>

@@ -142,7 +142,7 @@ export default function TourDetailsPage() {
 
       if (response.ok) {
         const data = await response.json();
-        console.log("Booking successful: ", data); // Log for debugging
+        // console.log("Booking successful: ", data); // Log for debugging
         // Redirect to payment page with booking ID
         // navigate(`booking/${data.id}`, { state: { booking: data, totalPrice } });
         navigate(`booking/${data.id}`, { state: { booking: data, tp: totalPrice, tour1:tour } });
