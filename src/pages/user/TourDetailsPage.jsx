@@ -10,7 +10,6 @@ export default function TourDetailsPage() {
 
   // Find the tour
   const tour = tours.find((t) => t.id.toString() === tourId);
-  // console.log("Tour found from tour details page:  ", tour);
 
   // State
   const [selectedImage, setSelectedImage] = useState("");
@@ -20,7 +19,7 @@ export default function TourDetailsPage() {
   const [travelerDetails, setTravelerDetails] = useState([
     { name: "", age: "", gender: "" },
   ]);
-  const [error, setError] = useState(""); // Add error state for validation
+  const [error, setError] = useState("");
 
   // Update selected image when tour changes
   useEffect(() => {
@@ -42,10 +41,7 @@ export default function TourDetailsPage() {
   // Memoized total price
   const totalPrice = useMemo(() => {
     if (!tour) return 0;
-    // const transportPrice = selectedTransport === tour.transportation ? tour.tdPrice : 0;
-    // return (tour.tdPrice + transportPrice) * travelers;
-    return (tour.tdPrice) * travelers;
-  // }, [travelers, selectedTransport, tour]);
+    return tour.tdPrice * travelers;
   }, [travelers, tour]);
 
   // Format currency
@@ -63,12 +59,16 @@ export default function TourDetailsPage() {
     );
   };
 
-  // Related Tours (same destination, different id)
+  // Related Tours (show fallback if none match destination)
   const relatedTours = useMemo(() => {
     if (!tour) return [];
-    return tours
-      .filter((t) => t.destination === tour.destination && t.id !== tour.id)
-      .slice(0, 4);
+    let related = tours.filter(
+      (t) => t.destination === tour.destination && t.id !== tour.id
+    );
+    if (related.length === 0) {
+      related = tours.filter((t) => t.id !== tour.id).slice(0, 4);
+    }
+    return related.slice(0, 4);
   }, [tours, tour]);
 
   // Validate traveler details
@@ -87,16 +87,12 @@ export default function TourDetailsPage() {
 
   // Function to handle booking
   const handleBooking = async () => {
-    // Validate traveler details
     const validationError = validateTravelerDetails();
     if (validationError) {
       setError(validationError);
       return;
     }
-
-    // Clear any previous errors
     setError("");
-
     try {
       const userId = localStorage.getItem("userId");
       if (!userId) {
@@ -104,29 +100,23 @@ export default function TourDetailsPage() {
         navigate("/auth");
         return;
       }
-
-      // Validate tourId
       if (!tourId) {
         setError("Invalid tour ID. Please select a valid tour.");
         return;
       }
-
-      // Prepare payload for the backend, matching BookingDTO
       const payload = {
         userId: parseInt(userId),
-        tourId: parseInt(tourId), // Include tourId
+        tourId: parseInt(tourId),
         members: travelers,
         bookingDate: tour.startDate,
-        totalPrice: totalPrice, // Include totalPrice
-        transportation: selectedTransport === "none" ? null : selectedTransport, // Include transportation
+        totalPrice: totalPrice,
+        transportation: selectedTransport === "none" ? null : selectedTransport,
         travelers: travelerDetails.map((traveler) => ({
           name: traveler.name,
           age: parseInt(traveler.age),
           gender: traveler.gender,
         })),
       };
-
-      // Send POST request to backend
       const response = await fetch("http://localhost:9090/api/bookings", {
         method: "POST",
         headers: {
@@ -135,31 +125,19 @@ export default function TourDetailsPage() {
         },
         body: JSON.stringify(payload),
       });
-
-      // console.log("Booking response: ", response);
-      // console.log("Booking response status:", response.status); // Log status for debugging
-
-
       if (response.ok) {
         const data = await response.json();
-        // console.log("Booking successful: ", data); // Log for debugging
-        // Redirect to payment page with booking ID
-        // navigate(`booking/${data.id}`, { state: { booking: data, totalPrice } });
-        navigate(`booking/${data.id}`, { state: { booking: data, tp: totalPrice, tour1:tour } });
+        navigate(`booking/${data.id}`, { state: { booking: data, tp: totalPrice, tour1: tour } });
       } else {
         const errorData = await response.json();
-        console.error("Backend error:", errorData); // Log for debugging
         setError(errorData.message || "Booking failed. Please try again.");
       }
     } catch (error) {
       setError("An error occurred. Please try again.");
-      console.error("Booking error:", error);
     }
   };
 
-  // Loading state
   if (loading) return <p>Loading tour details...</p>;
-  // Not found state
   if (!tour) return <p>Tour not found.</p>;
 
   return (
@@ -174,7 +152,6 @@ export default function TourDetailsPage() {
             <p className="text-gray-600 mt-2 flex items-center">
               <FaMapMarkerAlt className="mr-2 text-gray-400" />
               {tour.source}
-              {/* {console.log(" source from tour context in tour details page ", tour.source)} */}
             </p>
             <b>To</b>
             <p className="text-gray-600 mt-2 flex items-center">
@@ -182,7 +159,6 @@ export default function TourDetailsPage() {
               {tour.destination}
             </p>
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-12 p-6 gap-6">
             {/* Image Thumbnails */}
             <div className="md:col-span-2">
@@ -206,7 +182,6 @@ export default function TourDetailsPage() {
                 ))}
               </div>
             </div>
-
             {/* Main Image */}
             <div className="md:col-span-5 h-96 md:h-auto border border-gray-200 rounded-lg overflow-hidden bg-gray-100">
               {selectedImage && (
@@ -217,7 +192,6 @@ export default function TourDetailsPage() {
                 />
               )}
             </div>
-
             {/* Booking Information */}
             <div className="md:col-span-5 border border-gray-200 rounded-lg p-6 bg-gray-50 flex flex-col">
               <div className="space-y-6">
@@ -232,7 +206,6 @@ export default function TourDetailsPage() {
                     Lowest Price Guarantee
                   </p>
                 </div>
-
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
                     Tour Date
@@ -244,7 +217,6 @@ export default function TourDetailsPage() {
                     disabled
                   />
                 </div>
-
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
                     Travelers
@@ -255,7 +227,6 @@ export default function TourDetailsPage() {
                     </span>
                   </div>
                 </div>
-
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
                     Transportation
@@ -273,7 +244,6 @@ export default function TourDetailsPage() {
                     )}
                   </select>
                 </div>
-
                 <div className="text-sm text-gray-600 border-t border-gray-200 pt-4 space-y-1">
                   <div className="flex justify-between">
                     <span>Base Price (x{travelers}):</span>
@@ -290,11 +260,9 @@ export default function TourDetailsPage() {
                     <span>₹{formatCurrency(totalPrice)}</span>
                   </div>
                 </div>
-
                 {error && (
                   <p className="text-sm text-red-600 text-center">{error}</p>
                 )}
-
                 <button
                   type="button"
                   className="w-full py-3 bg-orange-600 text-white rounded-md font-semibold hover:bg-orange-700 transition-colors shadow"
@@ -308,7 +276,6 @@ export default function TourDetailsPage() {
               </div>
             </div>
           </div>
-
           {/* Details */}
           <div className="p-6 space-y-4">
             <div className="flex items-start">
@@ -322,7 +289,6 @@ export default function TourDetailsPage() {
           </div>
         </div>
       </div>
-
       {/* Related Tours Section */}
       {relatedTours.length > 0 && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
@@ -340,7 +306,11 @@ export default function TourDetailsPage() {
                     className="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300"
                   >
                     <img
-                      src={`http://localhost:9090${relatedTour.images[0]?.filePath}`}
+                      src={
+                        relatedTour.images && relatedTour.images[0]?.filePath
+                          ? `http://localhost:9090${relatedTour.images[0].filePath}`
+                          : "https://via.placeholder.com/300x200?text=No+Image"
+                      }
                       alt={relatedTour.title}
                       className="w-full h-48 object-cover"
                     />
@@ -376,7 +346,6 @@ export default function TourDetailsPage() {
           </div>
         </div>
       )}
-
       {/* Traveler Selection & Details Modal */}
       {isTravelerModalOpen && (
         <div className="fixed inset-0 backdrop-blur-sm bg-opacity-30 flex items-center justify-center z-50 transition-opacity duration-300">

@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 export default function AdminHeader() {
   return (
     <header className="bg-gray-800 text-white shadow">
+  
       <div className="container mx-auto flex justify-between items-center px-4 py-3">
         {/* Brand */}
         <Link to="/admin/dashboard" className="text-xl font-bold flex items-center gap-2">
@@ -37,14 +38,14 @@ export default function AdminHeader() {
               <path d="M5.25 7L10 11.75 14.75 7z" />
             </svg>
           </button>
-          {/* <div className="absolute right-0 mt-2 w-48 bg-white text-gray-800 rounded-md shadow-lg hidden group-hover:block z-10">
+          <div className="absolute right-0 mt-2 w-48 bg-white text-gray-800 rounded-md shadow-lg hidden group-hover:block z-10">
             <Link to="#" className="block px-4 py-2 hover:bg-gray-100">Profile</Link>
             <Link to="#" className="block px-4 py-2 hover:bg-gray-100">Settings</Link>
             <Link to="#" className="block px-4 py-2 hover:bg-gray-100">Change Password</Link>
             <Link to="#" className="block px-4 py-2 hover:bg-gray-100">Notifications</Link>
             <hr className="my-1" />
             <Link to="/admin/logout" className="block px-4 py-2 hover:bg-gray-100 text-red-500">Logout</Link>
-          </div> */}
+          </div>
         </div>
       </div>
     </header>
