@@ -9,7 +9,7 @@ export default function TourDetailsPage() {
   const navigate = useNavigate();
 
   // Find the tour
-  const tour = tours.find((t) => t.id.toString() === tourId);
+  const tour = tours.find((t) => t.id.toString() === tourId); //it returns object or undefined
 
   // State
   const [selectedImage, setSelectedImage] = useState("");
