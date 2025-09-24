@@ -4,12 +4,12 @@ import { Routes, Route } from "react-router-dom";
 import AdminLogin from "../pages/admin/AdminLogin";
 import AdminDashboard from "../pages/admin/DashboardPage";
 import AddTour from "../pages/admin/AddTour";
-import ViewBookings from "../pages/admin/BookingsPage";
+import BookingList from "../pages/admin/BookingsListPage";
 import AdminLayout from "../layouts/AdminLayout";
-import Users from "../pages/admin/UsersPage";
 import Feedback from "../pages/admin/FeedbackPage";
 import "../index.css";
 import ToursPage from "../pages/admin/ToursPage";
+import UserList from "../pages/admin/UserList";
 
 export default function AdminRoutes() {
   return (
@@ -17,10 +17,9 @@ export default function AdminRoutes() {
       <Routes>
         <Route path="/" element={<AdminLayout />}>
           <Route path="dashboard" element={<AdminDashboard />} />
-          {/* <Route path="login" element={<AdminLogin />} /> */}
-          <Route path="users" element={<Users />} />
+          <Route path="users" element={<UserList />} />
           <Route path="feedback" element={<Feedback />} />
-          <Route path="bookings" element={<ViewBookings />} />
+          <Route path="bookings" element={<BookingList />} />
           <Route path="tours" element={<ToursPage />}/>
           <Route path="tours/add-tour" element={<AddTour />} /> {/* Later we'll change */}
           {/* This is Path Params*/}

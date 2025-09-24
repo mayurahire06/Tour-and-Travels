@@ -19,7 +19,7 @@ export default function AdminLogin() {
       if (response.data && response.data.token) {
         localStorage.setItem("adminToken", response.data.token);
         setMessage("Login successful!");
-        navigate("/admin"); // Redirect to admin dashboard
+        navigate("/admin/dashboard"); // Redirect to admin dashboard
       } else {
         setMessage("Invalid credentials.");
       }
