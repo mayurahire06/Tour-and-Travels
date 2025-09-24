@@ -6,7 +6,7 @@ import AdminDashboard from "../pages/admin/DashboardPage";
 import AddTour from "../pages/admin/AddTour";
 import BookingList from "../pages/admin/BookingsListPage";
 import AdminLayout from "../layouts/AdminLayout";
-import Feedback from "../pages/admin/FeedbackPage";
+import Feedback from "../pages/admin/FeedbackList";
 import "../index.css";
 import ToursPage from "../pages/admin/ToursPage";
 import UserList from "../pages/admin/UserList";
