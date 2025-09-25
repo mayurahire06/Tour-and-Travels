@@ -16,6 +16,9 @@ export default function AdminHeader() {
           <Link to="/admin/dashboard" className="hover:text-blue-400 transition">
             Dashboard
           </Link>
+          <Link to="/admin/finance" className="hover:text-blue-400 transition">
+            Finance
+          </Link>
           <Link to="/admin/tours" className="hover:text-blue-400 transition">
             Tours
           </Link>

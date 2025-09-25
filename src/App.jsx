@@ -44,3 +44,27 @@ function App() {
 }
 
 export default App;
+
+
+// import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+// import AdminLayout from "./layouts/AdminLayout";
+// import Dashboard from "./pages/admin/Dashboard";
+// import Finance from "./pages/admin/Finance";
+// import UserList from "./pages/admin/UserList";
+// import BookingList from "./pages/admin/BookingsListPage";
+
+// export default function App() {
+//   return (
+//     <BrowserRouter>
+//       <Routes>
+//         {/* Redirect root to dashboard */}
+//         <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
+//         {/* Admin Layout with sidebar */}
+//         <Route path="/admin" element={<AdminLayout />}>
+          
+//         </Route>
+//       </Routes>
+//     </BrowserRouter>
+//   );
+// }
