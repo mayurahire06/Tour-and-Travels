@@ -1,30 +1,19 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 import { useLocation } from "react-router-dom";
+// import axios from "axios";
 
 export default function BookingPage() {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
-  // const [travelerDetails, setTravelerDetails] = useState([]);
-  const [itineraryContent, setItineraryContent] = useState("");
-  // const [tourMembers, setTourMembers] = useState(0);
-  // const [transportType, setTransportType] = useState("");
-  // const [transportPrice, setTransportPrice] = useState(0);
-  // const [basePrice, setBasePrice] = useState(0);
-  // const [totalPrice, setTotalPrice] = useState(0);
+  const [itineraryContent, setItineraryContent] = useState(""); // accrodian for itinerary content
 
   const [activeAccordion, setActiveAccordion] = useState("add-ons");
   const location = useLocation();
   const booking = location.state?.booking;
   const tp = location.state?.tp || 0;
   const tour = location.state?.tour1 || {};
-
-  // console.log("Tour state from booking page: ", tour);
-
-  // console.log("Location state:", location.state.travelers.name); // Debugging line
-  // const { totalPrice } = location.state || {};
-  // console.log("Total Price from state:", totalPrice); // Debugging line
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
@@ -33,45 +22,64 @@ export default function BookingPage() {
       return;
     }
     setUser(JSON.parse(storedUser));
-
-    // Replace with actual data from backend/session
-    const mockSessionData = {
-      itineraryContent:
-        "Day 1: Arrival\n- Arrive at destination\n- Check-in to hotel\n**Welcome dinner\n\nDay 2: Sightseeing\n- Visit landmarks\n- Local market tour",
-      // travelerDetails: JSON.stringify([
-      //   { name: "John Doe", age: "30", gender: "Male" },
-      //   { name: "Jane Doe", age: "28", gender: "Female" },
-      // ]),
-      // members: "2",
-      // transportType: "bus",
-      // transportationPrice: 5000,
-      // title: "Amazing Tour Package",
-      // basePrice: 10000,
-      // formattedTotalPrice: 15000,
-    };
-
-    setItineraryContent(mockSessionData.itineraryContent);
-    try {
-      // setTravelerDetails(JSON.parse(mockSessionData.travelerDetails));
-    } catch (e) {
-      console.error("Error parsing traveler details:", e);
-      // setTravelerDetails([]);
-    }
-    // setTourMembers(parseInt(mockSessionData.members) || 0);
-    // setTransportType(mockSessionData.transportType || "");
-    // setTransportPrice(mockSessionData.transportationPrice || 0);
-    // setBasePrice(mockSessionData.basePrice || 0);
-    // setTotalPrice(mockSessionData.formattedTotalPrice || 0);
   }, [navigate]);
+
+  useEffect(() => {
+    if (tour.itinerary) {
+      setItineraryContent(tour.itinerary);
+    }
+  }, [tour]);
 
   const toggleAccordion = (section) => {
     setActiveAccordion(activeAccordion === section ? "" : section);
   };
 
-  const handlePaymentSubmit = (e) => {
-    e.preventDefault();
-    navigate("ticket", {state: { tour: tour, booking: booking }});
-  };
+const handlePaymentSubmit = () => {
+  // Replace with your live payment link
+  const paymentLink = "https://rzp.io/rzp/9hl6GdF";
+  
+  // Open in new tab
+  window.open(paymentLink, "_blank");
+  navigate("ticket", { state: { tour, booking } });
+};
+
+
+  // const handlePaymentSubmit = async () => {
+  //   try {
+  //     // Call backend to create order
+  //     const { data } = await axios.post(
+  //       "http://localhost:9090/api/payment/order",
+  //       {
+  //         amount: 500, // ₹500 in paise
+  //       }
+  //     );
+
+  //     // Parse JSON if backend returns string
+  //     const orderData = typeof data === "string" ? JSON.parse(data) : data;
+
+  //     const options = {
+  //       key: import.meta.env.VITE_RAZORPAY_KEY, // Use .env variable
+  //       amount: orderData.amount,
+  //       currency: orderData.currency,
+  //       order_id: orderData.id,
+  //       name: "Tour and Travels",
+  //       description: "Payment for tour booking",
+  //       handler: function (response) {
+  //         console.log("Payment success:", response);
+  //         // Optionally, call backend to verify payment signature
+  //       },
+  //       theme: {
+  //         color: "#3399cc",
+  //       },
+  //     };
+
+  //     const rzp = new window.Razorpay(options);
+  //     rzp.open();
+  //   } catch (err) {
+  //     alert("Payment failed: " + (err?.message || "Unknown error"));
+  //     console.error("Payment failed:", err);
+  //   }
+  // };
 
   const renderItinerary = () => {
     if (!itineraryContent) {
@@ -123,6 +131,23 @@ export default function BookingPage() {
       );
     });
   };
+
+  if (!booking) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="bg-white p-8 rounded shadow text-center">
+          <h2 className="text-2xl font-bold mb-4">Booking Not Found</h2>
+          <p className="mb-4">Please start your booking process again.</p>
+          <button
+            className="bg-orange-600 text-white px-4 py-2 rounded"
+            onClick={() => navigate("/")}
+          >
+            Go Home
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
@@ -307,9 +332,7 @@ export default function BookingPage() {
                 <div className="price-item flex justify-between">
                   <span>Base Price</span>
                   {/* Show the original price before discount */}
-                  <span>
-                    ₹{tp}
-                  </span>
+                  <span>₹{tp}</span>
                 </div>
 
                 {/* Add-ons */}
@@ -331,7 +354,10 @@ export default function BookingPage() {
                   </span>
                   <span>
                     ₹
-                    {booking.transportation === null || booking.transportation === "none"? "None" : "Included"}
+                    {booking.transportation === null ||
+                    booking.transportation === "none"
+                      ? 0
+                      : booking.transportationCharges || "Included"}
                   </span>
                 </div>
 
