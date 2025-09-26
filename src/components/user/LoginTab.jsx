@@ -27,7 +27,7 @@ export default function LoginTab() {
         // Dispatch a custom event to notify of localStorage change
         window.dispatchEvent(new Event("localStorageUserChanged"));
 
-        navigate("/"); 
+        navigate("/", { replace: true }); 
       }
     } catch (err) {
       setError("Invalid email or password", err);

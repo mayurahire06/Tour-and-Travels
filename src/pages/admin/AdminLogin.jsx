@@ -13,7 +13,9 @@ export default function AdminLogin() {
 
     // Dummy logic (replace with API call)
     if (email === "admin@gmail.com" && password === "asdf") {
-      navigate("/admin/dashboard");
+      // persist admin auth token (dummy)
+      localStorage.setItem("adminToken", "dummy-admin-token");
+      navigate("/admin/dashboard", { replace: true });
     } else {
       setErrorMessage("Invalid email or password.");
     }

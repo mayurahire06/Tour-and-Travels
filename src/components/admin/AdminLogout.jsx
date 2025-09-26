@@ -1,10 +1,18 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-const AdminLogout = () => {
+export default function AdminLogout() {
   const navigate = useNavigate();
-  navigate("/admin/login");
-  return null;
-};
 
-export default AdminLogout;
+  useEffect(() => {
+    try {
+      localStorage.removeItem("adminToken");
+      // localStorage.removeItem("adminUser");
+    } catch (err) {
+      // ignore storage errors
+    }
+    navigate("/admin/login", { replace: true });
+  }, [navigate]);
+
+  return null;
+}

@@ -14,7 +14,7 @@ export default function Logout() {
     window.dispatchEvent(new Event("localStorageUserChanged"));
 
     // Navigate to home or login page
-    navigate("/auth");
+    navigate("/auth", { replace: true });
   };
 
   useEffect(() => {

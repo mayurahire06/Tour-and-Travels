@@ -6,6 +6,7 @@ import HomePage from "./pages/user/HomePage";
 import TourDetailsPage from "./pages/user/TourDetailsPage";
 import MyToursPage from "./pages/user/MyToursPage";
 import PrivateRoute from "./components/user/PrivateRoute";
+import UserPublicRoute from "./components/user/UserPublicRoute";
 import ProfilePage from "./pages/user/ProfilePage";
 import AuthPage from "./pages/user/AuthPage";
 import Logout from "./components/user/Logout";
@@ -22,7 +23,7 @@ function App() {
         <Route element={<UserLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/category/:catId" element={<HomePage />} />
-          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/auth" element={<UserPublicRoute><AuthPage /></UserPublicRoute>} />
           <Route path="/logout" element={<Logout />} />
 
           {/* Protected user routes */}
