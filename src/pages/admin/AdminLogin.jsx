@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 export default function AdminLogin() {
   const [email, setEmail] = useState("");
@@ -8,16 +9,25 @@ export default function AdminLogin() {
 
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
-    // Dummy logic (replace with API call)
-    if (email === "admin@gmail.com" && password === "asdf") {
-      // persist admin auth token (dummy)
-      localStorage.setItem("adminToken", "dummy-admin-token");
-      navigate("/admin/dashboard", { replace: true });
-    } else {
-      setErrorMessage("Invalid email or password.");
+    setErrorMessage("");
+    try {
+      const response = await axios.post("http://localhost:9090/api/admin/login", {
+        email,
+        password,
+      });
+      if (response.data && response.data.status === "success") {
+        // Backend returns status/message only; set a session flag for route guard
+        localStorage.setItem("adminToken", "admin-session");
+        navigate("/admin/dashboard", { replace: true });
+      } else {
+        setErrorMessage(response.data?.message || "Invalid email or password.");
+      }
+    } catch (err) {
+      setErrorMessage(
+        err.response?.data?.message || err.response?.data || "Login failed"
+      );
     }
   };
 

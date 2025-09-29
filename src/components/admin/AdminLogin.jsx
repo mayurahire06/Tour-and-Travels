@@ -16,12 +16,14 @@ export default function AdminLogin() {
         email,
         password,
       });
-      if (response.data && response.data.token) {
-        localStorage.setItem("adminToken", response.data.token);
+      console.log('response data ', response.data);
+      if (response.data && response.data.status === 'success') {
+        // Backend does not return a JWT; persist a session flag for route guard
+        localStorage.setItem("adminToken", "admin-session");
         setMessage("Login successful!");
-        navigate("/admin/dashboard"); // Redirect to admin dashboard
+        navigate("/admin/dashboard");
       } else {
-        setMessage("Invalid credentials.");
+        setMessage(response.data?.message || "Invalid credentials.");
       }
     } catch (error) {
       setMessage(

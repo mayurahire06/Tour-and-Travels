@@ -3,7 +3,6 @@ import axios from "axios";
 
 export default function AdminRegister() {
   const [form, setForm] = useState({
-    name: "",
     email: "",
     password: "",
   });
@@ -21,11 +20,11 @@ export default function AdminRegister() {
     try {
       const res = await axios.post(
         "http://localhost:9090/api/admin/register",
-        form,
+        { email: form.email, password: form.password },
         { headers: { "Content-Type": "application/json" } }
       );
       setMessage(res.data?.message || "Admin registered successfully.");
-      setForm({ name: "", email: "", password: "" });
+      setForm({ email: "", password: "" });
     } catch (err) {
       setMessage(
         err.response?.data?.message || err.response?.data || "Registration failed"
@@ -37,18 +36,6 @@ export default function AdminRegister() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
-        <label className="block text-sm font-medium text-gray-700">Name</label>
-        <input
-          type="text"
-          name="name"
-          value={form.name}
-          onChange={handleChange}
-          required
-          className="w-full rounded-lg border border-gray-300 p-2 focus:ring-2 focus:ring-blue-500"
-        />
-      </div>
-
       <div>
         <label className="block text-sm font-medium text-gray-700">Email</label>
         <input
