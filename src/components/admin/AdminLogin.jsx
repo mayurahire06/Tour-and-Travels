@@ -33,7 +33,7 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="flex justify-center items-center h-screen">
+    <div className="flex justify-center items-center">
       <form onSubmit={handleLogin} className="bg-gray-100 p-6 rounded shadow-md w-80">
         <h2 className="text-xl font-bold mb-4">Admin Login</h2>
         <input

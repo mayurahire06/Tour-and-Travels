@@ -1,7 +1,7 @@
 // src/routes/AdminRoutes.jsx
 import React from "react";
 import { Routes, Route } from "react-router-dom";
-import AdminLogin from "../pages/admin/AdminLogin";
+import AdminAuthPage from "../pages/admin/AdminAuthPage";
 import AddTour from "../pages/admin/AddTour";
 import BookingList from "../pages/admin/BookingsListPage";
 import AdminLayout from "../layouts/AdminLayout";
@@ -16,7 +16,7 @@ import Finance from "../pages/admin/Finance";
 export default function AdminRoutes() {
   return (
     <Routes>
-      <Route path="/login" element={<AdminPublicRoute><AdminLogin /></AdminPublicRoute>} />
+      <Route path="/login" element={<AdminPublicRoute><AdminAuthPage /></AdminPublicRoute>} />
       <Route element={<AdminPrivateRoute />}>
         <Route path="/" element={<AdminLayout />}>
         <Route index element={<Dashboard />} /> {/* <-- This shows dashboard at /admin */}
