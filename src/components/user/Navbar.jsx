@@ -151,11 +151,10 @@ const Navbar = () => {
                     Settings
                   </Link>
                   <Link
-                    to="/reset-password"
+                    to="/forgot-password"
                     className="flex items-center px-4 py-2 text-gray-800 hover:bg-gray-100"
                   >
-                    <FontAwesomeIcon icon={faKey} className="mr-2 w-4" /> Reset
-                    Password
+                    <FontAwesomeIcon icon={faKey} className="mr-2 w-4" /> Forgot Password?
                   </Link>
                   <div className="border-t my-2"></div>
                   <Link

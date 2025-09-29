@@ -14,6 +14,8 @@ import BookingPage from "./pages/user/BookingPage";
 import TicketPage from "./pages/user/TicketPage";
 import Feedback from "./components/user/Feedback";
 import UserLayout from "./layouts/UserLayout";
+import ForgotPassword from "./pages/user/ForgotPassword";
+import ResetPassword from "./pages/user/ResetPassword";
 
 function App() {
   return (
@@ -24,6 +26,10 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/category/:catId" element={<HomePage />} />
           <Route path="/auth" element={<UserPublicRoute><AuthPage /></UserPublicRoute>} />
+          {/* <Route path="/forgot-password" element={<UserPublicRoute><ForgotPassword /></UserPublicRoute>} /> */}
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          {/* <Route path="/reset-password" element={<UserPublicRoute><ResetPassword /></UserPublicRoute>} /> */}
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/logout" element={<Logout />} />
 
           {/* Protected user routes */}
@@ -45,27 +51,3 @@ function App() {
 }
 
 export default App;
-
-
-// import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-// import AdminLayout from "./layouts/AdminLayout";
-// import Dashboard from "./pages/admin/Dashboard";
-// import Finance from "./pages/admin/Finance";
-// import UserList from "./pages/admin/UserList";
-// import BookingList from "./pages/admin/BookingsListPage";
-
-// export default function App() {
-//   return (
-//     <BrowserRouter>
-//       <Routes>
-//         {/* Redirect root to dashboard */}
-//         <Route path="/" element={<Navigate to="/dashboard" replace />} />
-
-//         {/* Admin Layout with sidebar */}
-//         <Route path="/admin" element={<AdminLayout />}>
-          
-//         </Route>
-//       </Routes>
-//     </BrowserRouter>
-//   );
-// }

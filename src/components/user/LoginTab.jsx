@@ -66,6 +66,16 @@ export default function LoginTab() {
         />
       </div>
 
+      {/* Forgot Password Link */}
+      <div className="text-right">
+        <a 
+          href="/forgot-password" 
+          className="text-sm text-blue-600 hover:text-blue-800 hover:underline"
+        >
+          Forgot Password?
+        </a>
+      </div>
+
       {/* Error Message */}
       {error && <p className="text-sm text-red-600">{error}</p>}
 
