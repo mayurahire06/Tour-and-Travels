@@ -16,15 +16,17 @@ export default function Dashboard() {
   useEffect(() => {
     // Call backend APIs here
     setStats({
-      users: 150,
-      tours: 45,
-      bookings: 320,
+      users: 25,
+      tours: 10,
+      bookings: 30,
       revenue: 58000,
     });
 
     setTourData([
       { name: "Jan", tours: 20 },
       { name: "Feb", tours: 30 },
+      { name: "Mar", tours: 25 },
+      { name: "Mar", tours: 25 },
       { name: "Mar", tours: 25 },
     ]);
 

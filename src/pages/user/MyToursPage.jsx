@@ -14,7 +14,7 @@ const MyTours = () => {
       const response = await axios.get(
         `http://localhost:9090/api/bookings/user/${userId}`
       );
-      console.log(response.data);
+      // console.log(response.data);
       setMyTours(response.data);
     } catch (error) {
       console.error("Error fetching tours:", error);
@@ -50,9 +50,9 @@ const MyTours = () => {
               <th className="px-4 py-2 text-left text-sm font-semibold">
                 Transport
               </th>
-              <th className="px-4 py-2 text-left text-sm font-semibold">
+              {/* <th className="px-4 py-2 text-left text-sm font-semibold">
                 Route
-              </th>
+              </th> */}
               <th className="px-4 py-2 text-left text-sm font-semibold">
                 Price
               </th>
@@ -65,15 +65,17 @@ const MyTours = () => {
             {myTours.length > 0 ? (
               myTours.map((booking) => {
                 const tour = booking.tour || {}; // assuming tour details exist
+                // {console.log("Tour details from my tours:", tour);}
                 return (
                   <tr key={booking.id} className="hover:bg-gray-50">
                     <td className="px-4 py-2">{booking.id}</td>
                     <td className="px-4 py-2">{booking.members}</td>
                     <td className="px-4 py-2">{formatDate(booking.bookingDate)}</td>
                     <td className="px-4 py-2">{booking.transportation || "N/A"}</td>
-                    <td className="px-4 py-2">
-                      {tour.source || "N/A"} → {tour.dest || "N/A"}
-                    </td>
+                    {/* <td className="px-4 py-2">
+                      {tour.source || "N/A"} → {tour.destination || "N/A"}
+                      
+                    </td> */}
                     <td className="px-4 py-2">
                       {booking.totalPrice ? `$${booking.totalPrice}` : "N/A"}
                     </td>

@@ -12,26 +12,7 @@ const Footer = () => {
         <div className="mr-12 hidden lg:block">
           <span>Get connected with us on social networks:</span>
         </div>
-        <div className="flex justify-center">
-          <a href="#!" className="mr-6 text-white hover:text-gray-400">
-            {/* <FaFacebookF /> */} F
-          </a>
-          <a href="#!" className="mr-6 text-white hover:text-gray-400">
-            {/* <FaTwitter /> */} T
-          </a>
-          <a href="#!" className="mr-6 text-white hover:text-gray-400">
-            {/* <FaGoogle /> */} G
-          </a>
-          <a href="#!" className="mr-6 text-white hover:text-gray-400">
-            {/* <FaInstagram /> */} I
-          </a>
-          <a href="#!" className="mr-6 text-white hover:text-gray-400">
-            {/* <FaLinkedin /> */} L
-          </a>
-          <a href="#!" className="text-white hover:text-gray-400">
-            {/* <FaGithub /> */} G
-          </a>
-        </div>
+        
       </div>
 
       {/* Main links section */}
@@ -94,7 +75,7 @@ const Footer = () => {
       {/* Copyright section */}
       <div className="text-center p-4 bg-gray-900">
         © 2025 Copyright:
-        <a className="text-white font-bold ml-2 hover:text-gray-400" href="https://example.com/">
+        <a className="text-white font-bold ml-2 hover:text-gray-400" href="/">
           ExploreEase.com
         </a>
       </div>

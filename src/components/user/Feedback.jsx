@@ -29,7 +29,7 @@ export default function Feedback() {
 
     if (!user || !user.id || !token) {
       setError('Please log in to submit feedback.');
-      navigate('/login');
+      navigate('/auth');
       return;
     }
 

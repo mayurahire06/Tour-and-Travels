@@ -36,7 +36,8 @@ export default function BookingPage() {
 
 const handlePaymentSubmit = () => {
   // Replace with your live payment link
-  const paymentLink = "https://rzp.io/rzp/9hl6GdF";
+  // const paymentLink = "https://rzp.io/rzp/9hl6GdF"; //previous link
+  const paymentLink = "https://rzp.io/rzp/cCOQZcbR"
   
   // Open in new tab
   window.open(paymentLink, "_blank");

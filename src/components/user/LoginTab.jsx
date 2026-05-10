@@ -25,7 +25,7 @@ export default function LoginTab() {
         localStorage.setItem("userId", response.data.user.id);
 
         // Dispatch a custom event to notify of localStorage change
-        window.dispatchEvent(new Event("localStorageUserChanged"));
+        window.dispatchEvent(new Event("localStorageUserChanged")); 
 
         navigate("/", { replace: true }); 
       }

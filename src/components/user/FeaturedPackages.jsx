@@ -17,7 +17,7 @@ const PackageCard = ({ tour }) => (
         className="w-full h-56 object-cover"
         src={
           tour.images?.length > 0
-            ? `http://localhost:9090${tour.images[0].filePath}`
+            ? `http://localhost:9090${tour.images[1].filePath}`
             : "/fallback.jpg" // fallback if no image
         }
         alt={tour.title}

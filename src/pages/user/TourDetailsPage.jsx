@@ -24,7 +24,7 @@ export default function TourDetailsPage() {
   // Update selected image when tour changes
   useEffect(() => {
     if (tour && tour.images.length > 0) {
-      setSelectedImage(tour.images[0].filePath);
+      setSelectedImage(tour.images[1].filePath);
     }
   }, [tour]);
 
@@ -307,8 +307,8 @@ export default function TourDetailsPage() {
                   >
                     <img
                       src={
-                        relatedTour.images && relatedTour.images[0]?.filePath
-                          ? `http://localhost:9090${relatedTour.images[0].filePath}`
+                        relatedTour.images && relatedTour.images[1]?.filePath
+                          ? `http://localhost:9090${relatedTour.images[1].filePath}`
                           : "https://via.placeholder.com/300x200?text=No+Image"
                       }
                       alt={relatedTour.title}

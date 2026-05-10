@@ -11,7 +11,7 @@ export default function Logout() {
     localStorage.removeItem("userId");
 
     // Dispatch custom event
-    window.dispatchEvent(new Event("localStorageUserChanged"));
+    window.dispatchEvent(new Event("localStorageUserChanged")); // Notify other components of logout means user is null now
 
     // Navigate to home or login page
     navigate("/auth", { replace: true });

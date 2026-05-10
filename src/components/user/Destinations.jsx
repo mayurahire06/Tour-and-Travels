@@ -11,7 +11,7 @@ const chunkArray = (array, size) => {
 
 const Destinations = ({ destinations = [] }) => {
   const destinationColumns = chunkArray(destinations, 5);
-
+  // console.log('Destination Columns:', destinationColumns);
   return (
     <section id="destinations" className="py-16 px-4 bg-gray-100">
       <div className="max-w-7xl mx-auto">
@@ -29,9 +29,9 @@ const Destinations = ({ destinations = [] }) => {
               <div key={colIndex} className="w-56 flex-shrink-0">
                 <ul className="space-y-2">
                   {column.map((item, itemIndex) => (
-                    <li key={`${item.id}-${itemIndex}`} className="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors border border-gray-200">
+                    <li key={`${item.t_id}-${itemIndex}`} className="flex items-center p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors border border-gray-200">
                       <div className="w-2 h-2 bg-blue-600 rounded-full mr-3 flex-shrink-0"></div>
-                      <a href={`/tours/${item.id}`} className="text-gray-700 hover:text-blue-600 truncate">
+                      <a href={`/tours/${item.t_id}`} className="text-gray-700 hover:text-blue-600 truncate">
                         {item.dest}
                       </a>
                     </li>

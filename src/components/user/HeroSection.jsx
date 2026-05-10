@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom"; // ✅ import navigate hook
 
 const heroSectionStyle = {
   height: "90vh",
+  marginTop: "4rem",
   background: `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
                url("https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1920") center/cover`,
 };

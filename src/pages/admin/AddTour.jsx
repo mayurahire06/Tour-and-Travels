@@ -347,7 +347,8 @@ const AddTour = () => {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Twin/Double Price
+                    {/* Twin/Double Price */}
+                    Discount Price
                   </label>
                   <div className="relative">
                     <input

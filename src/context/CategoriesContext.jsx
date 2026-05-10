@@ -15,6 +15,21 @@ export const CategoryProvider = ({ children }) => {
       .finally(() => setCatLoading(false));
   }, []);
 
+  // useEffect(() => {
+  //   const fetchCategories = async () => {
+  //     try {
+  //       const { data } = await axios.get("http://localhost:9090/api/categories");
+  //       setCategories(data);
+  //     } catch (error) {
+  //       console.error("Error fetching categories", error);
+  //     } finally {
+  //       setCatLoading(false);
+  //     }
+  //   };
+  
+  //   fetchCategories();
+  // }, []);
+
   return (
     <CategoriesContext.Provider value={{ categories, catLoading }}>
       {children}
